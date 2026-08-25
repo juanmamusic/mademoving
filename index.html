@@ -222,8 +222,18 @@
   section{position:relative; z-index:2;}
   .section-pad{padding:7rem 0;}
   .section-head{margin-bottom:3.5rem; max-width:38rem;}
-  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem); font-weight:600;}
-  .section-head p{color:var(--ink-dim); margin-top:1rem; font-size:1.05rem;}
+  .section-head h2{font-size:clamp(1.7rem,2.6vw,2.35rem); font-weight:600; white-space:nowrap;}
+  .section-head p{color:var(--ink-dim); font-size:1.05rem; margin-top:1rem;}
+  .section-head-row{margin-top:.8rem;}
+  @media (min-width:992px){
+    .section-head{max-width:82rem;}
+    .section-head-row{display:flex; align-items:flex-end; gap:2.5rem;}
+    .section-head-row h2{margin:0; flex:0 0 auto; max-width:none;}
+    .section-head-row p{margin:0; flex:0 1 340px; max-width:340px;}
+  }
+  @media (max-width:991.98px){
+    .section-head h2{white-space:normal;}
+  }
 
   /* ---------- work grid ---------- */
   .work-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:1.1rem;}
@@ -466,9 +476,11 @@
 <section id="work" class="section-pad">
   <div class="container-xl">
     <div class="section-head reveal">
-      <span class="mono" style="color:var(--coral);" data-i18n="work.eyebrow">Selected Work</span>
-      <h2 style="margin-top:.8rem;" data-i18n="work.title">A handful of things we're proud of.</h2>
-      <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the launch film.</p>
+      <span class="mono" style="color:var(--coral);" data-i18n="work.eyebrow">Work</span>
+      <div class="section-head-row">
+        <h2 data-i18n-html="work.title">Shake, shake shake....with <span class="text-grad">purpose</span></h2>
+        <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the video.</p>
+      </div>
     </div>
 
     <div class="work-grid">
@@ -612,7 +624,10 @@
   <div class="container-xl section-pad" style="padding-top:0; padding-bottom:0;">
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="process.eyebrow">How We Work</span>
-      <h2 style="margin-top:.8rem;" data-i18n="process.title">Five steps. No mystery.</h2>
+      <div class="section-head-row">
+        <h2 data-i18n-html="process.title">5 steps to <span class="text-grad">move</span> right</h2>
+        <p data-i18n="process.sub">Like cha cha cha, salsa and vals, the steps make the difference for the best experience.</p>
+      </div>
     </div>
   </div>
   <div class="container-xl" style="padding-bottom:4.5rem;">
@@ -651,8 +666,10 @@
   <div class="container-xl">
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="cap.eyebrow">What We Do</span>
-      <h2 style="margin-top:.8rem;" data-i18n="cap.title">Four crafts. One obsession: motion.</h2>
-      <p data-i18n="cap.sub">The same team storyboards, animates, and ships — nothing gets lost in a handoff.</p>
+      <div class="section-head-row">
+        <h2 data-i18n-html="cap.title">4 flavors, pick your <span class="text-grad">favorite</span></h2>
+        <p data-i18n="cap.sub">The same team storyboards, animates, and ships — nothing gets lost in a handoff.</p>
+      </div>
     </div>
 
     <div class="row g-3">
@@ -693,9 +710,8 @@
   <div class="container-xl">
     <div class="row align-items-center g-4">
       <div class="col-lg-5 reveal">
-        <span class="mono" style="color:var(--coral);" data-i18n="tools.eyebrow">Tools of the Trade</span>
-        <h2 style="margin-top:.8rem; font-size:clamp(1.6rem,2.6vw,2.1rem); font-weight:600;" data-i18n="tools.title">Real software. Real craft. AI where it earns its place.</h2>
-        <p style="color:var(--ink-dim); margin-top:1rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.</p>
+        <span class="mono" style="color:var(--coral);" data-i18n="tools.eyebrow">Tools</span>
+        <p style="color:var(--ink-dim); margin-top:.8rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.</p>
       </div>
       <div class="col-lg-7 reveal">
         <div class="tools-grid">
@@ -718,6 +734,18 @@
           <div class="tool-pill">
             <span class="tool-icon" style="background:linear-gradient(135deg,#011A3C,#1E8FD9);">C4</span>
             Cinema 4D
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#DA7756,#A8471F);">C</span>
+            Claude
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#D97706,#F59E0B);">Mg</span>
+            Magnify
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#FF5FA2,#8C52FF);">Fy</span>
+            Adobe Firefly
           </div>
           <div class="tool-pill ai" data-i18n="tools.ai">AI-friendly ✦</div>
         </div>
@@ -761,7 +789,7 @@
 <section class="section-pad" id="contact" style="padding-top:0;">
   <div class="container-xl">
     <div class="cta-card reveal">
-      <h2 data-i18n="cta.title">Have a project that needs a form?</h2>
+      <h2 data-i18n-html="cta.title">Let's work together on the ideas that <span class="text-grad">move</span> your business</h2>
       <p data-i18n="cta.sub">Tell us what you're building. We'll tell you if we're the right studio for it — usually within 48 hours.</p>
       <div class="cta-actions">
         <a href="mailto:juanmanuelmonroy@gmail.com" class="btn-glow" data-i18n="cta.button">Let's make it move →</a>
@@ -840,9 +868,9 @@
 
     "proof.label":{en:"Recently launched", es:"Lanzado recientemente"},
 
-    "work.eyebrow":{en:"Selected Work", es:"Trabajo Seleccionado"},
+    "work.eyebrow":{en:"Work", es:"Trabajo"},
     "work.title":{en:"A handful of things we're proud of.", es:"Algunas cosas de las que estamos orgullosos."},
-    "work.sub":{en:"Every project below shipped and launched — click a card to watch the launch film.", es:"Cada proyecto de abajo se lanzó — haz clic en una tarjeta para ver el video de lanzamiento."},
+    "work.sub":{en:"Every project below shipped and launched — click a card to watch the video.", es:"Cada proyecto de abajo se lanzó — haz clic en una tarjeta para ver el video."},
     "work.view":{en:"Watch it in motion ↗", es:"Ver en movimiento ↗"},
 
     "work.p1.tag":{en:"Motion Graphics", es:"Motion Graphics"},
@@ -878,12 +906,12 @@
     "cap.c4.title":{en:"Illustration", es:"Ilustración"},
     "cap.c4.desc":{en:"Style frames and illustration systems built to animate — not just sit flat on a page.", es:"Style frames y sistemas de ilustración hechos para animarse — no solo para quedarse planos en una página."},
 
-    "tools.eyebrow":{en:"Tools of the Trade", es:"Herramientas de Trabajo"},
-    "tools.title":{en:"Real software. Real craft. AI where it earns its place.", es:"Software real. Oficio real. IA donde se lo gana."},
+    "tools.eyebrow":{en:"Tools", es:"Herramientas"},
     "tools.sub":{en:"After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.", es:"After Effects y Cinema 4D hacen el trabajo pesado. La IA acelera cortes preliminares e iteración — pero no toma la decisión final."},
     "tools.ai":{en:"AI-friendly ✦", es:"AI-friendly ✦"},
 
     "process.eyebrow":{en:"How We Work", es:"Cómo Trabajamos"},
+    "process.sub":{en:"Like cha cha cha, salsa and vals, the steps make the difference for the best experience.", es:"Como el cha cha chá, la salsa y el vals, los pasos marcan la diferencia para la mejor experiencia."},
     "process.title":{en:"Five steps. No mystery.", es:"Cinco pasos. Sin misterio."},
     "process.s1.title":{en:"Listen", es:"Escuchar"},
     "process.s1.desc":{en:"We start by listening — your goals, your deadline, and what success looks like for this project.", es:"Empezamos escuchando — tus metas, tu fecha límite, y cómo se ve el éxito para este proyecto."},
@@ -915,9 +943,27 @@
     "footer.copy":{en:"© 2026 Made Moving Studio. All rights reserved.", es:"© 2026 Made Moving Studio. Todos los derechos reservados."}
   };
 
-  const heroTitle = {
-    en:'Make it <span class="text-grad">move</span>.<br>Make it <span class="text-grad">memorable</span>.',
-    es:'Haz que se <span class="text-grad">mueva</span>.<br>Haz que se <span class="text-grad">recuerde</span>.'
+  const htmlDict = {
+    "hero.title":{
+      en:'Make it <span class="text-grad">move</span>.<br>Make it <span class="text-grad">memorable</span>.',
+      es:'Haz que se <span class="text-grad">mueva</span>.<br>Haz que se <span class="text-grad">recuerde</span>.'
+    },
+    "work.title":{
+      en:'Shake, shake shake....with <span class="text-grad">purpose</span>',
+      es:'Sacúdelo, sacúdelo....con <span class="text-grad">propósito</span>'
+    },
+    "process.title":{
+      en:'5 steps to <span class="text-grad">move</span> right',
+      es:'5 pasos para <span class="text-grad">moverte</span> bien'
+    },
+    "cap.title":{
+      en:'4 flavors, pick your <span class="text-grad">favorite</span>',
+      es:'4 sabores, elige tu <span class="text-grad">favorito</span>'
+    },
+    "cta.title":{
+      en:'Let\'s work together on the ideas that <span class="text-grad">move</span> your business',
+      es:'Trabajemos juntos en las ideas que <span class="text-grad">mueven</span> tu negocio'
+    }
   };
 
   const projects = {
@@ -984,7 +1030,7 @@
     });
     document.querySelectorAll('[data-i18n-html]').forEach(el=>{
       const key = el.getAttribute('data-i18n-html');
-      if(key === 'hero.title') el.innerHTML = heroTitle[lang];
+      if(htmlDict[key]) el.innerHTML = htmlDict[key][lang];
     });
     document.querySelectorAll('.lang-toggle').forEach(t=>{
       t.setAttribute('data-lang', lang);
