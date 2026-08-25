@@ -222,17 +222,12 @@
   section{position:relative; z-index:2;}
   .section-pad{padding:7rem 0;}
   .section-head{margin-bottom:3.5rem; max-width:38rem;}
-  .section-head h2{font-size:clamp(1.7rem,2.6vw,2.35rem); font-weight:600; white-space:nowrap;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.8rem); font-weight:600; margin-top:.8rem;}
   .section-head p{color:var(--ink-dim); font-size:1.05rem; margin-top:1rem;}
-  .section-head-row{margin-top:.8rem;}
   @media (min-width:992px){
-    .section-head{max-width:82rem;}
-    .section-head-row{display:flex; align-items:flex-end; gap:2.5rem;}
-    .section-head-row h2{margin:0; flex:0 0 auto; max-width:none;}
-    .section-head-row p{margin:0; flex:0 1 340px; max-width:340px;}
-  }
-  @media (max-width:991.98px){
-    .section-head h2{white-space:normal;}
+    .section-head{max-width:min(88vw, 72rem);}
+    .section-head h2{white-space:nowrap;}
+    .section-head p{white-space:nowrap;}
   }
 
   /* ---------- work grid ---------- */
@@ -477,10 +472,8 @@
   <div class="container-xl">
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="work.eyebrow">Work</span>
-      <div class="section-head-row">
-        <h2 data-i18n-html="work.title">Shake, shake shake....with <span class="text-grad">purpose</span></h2>
-        <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the video.</p>
-      </div>
+      <h2 data-i18n-html="work.title">Shake, shake shake....with <span class="text-grad">purpose</span></h2>
+      <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the video.</p>
     </div>
 
     <div class="work-grid">
@@ -624,10 +617,8 @@
   <div class="container-xl section-pad" style="padding-top:0; padding-bottom:0;">
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="process.eyebrow">How We Work</span>
-      <div class="section-head-row">
-        <h2 data-i18n-html="process.title">5 steps to <span class="text-grad">move</span> right</h2>
-        <p data-i18n="process.sub">Like cha cha cha, salsa and vals, the steps make the difference for the best experience.</p>
-      </div>
+      <h2 data-i18n-html="process.title">5 steps to <span class="text-grad">move</span> right</h2>
+      <p data-i18n="process.sub">Like cha cha cha, salsa and vals, the steps make the difference for the best experience.</p>
     </div>
   </div>
   <div class="container-xl" style="padding-bottom:4.5rem;">
@@ -666,10 +657,8 @@
   <div class="container-xl">
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="cap.eyebrow">What We Do</span>
-      <div class="section-head-row">
-        <h2 data-i18n-html="cap.title">4 flavors, pick your <span class="text-grad">favorite</span></h2>
-        <p data-i18n="cap.sub">The same team storyboards, animates, and ships — nothing gets lost in a handoff.</p>
-      </div>
+      <h2 data-i18n-html="cap.title">4 flavors, pick your <span class="text-grad">favorite</span></h2>
+      <p data-i18n="cap.sub">The same team storyboards, animates, and ships — nothing gets lost in a handoff.</p>
     </div>
 
     <div class="row g-3">
