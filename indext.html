@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Made Moving — Motion &amp; Animation Studio</title>
+<meta name="description" content="Made Moving is a motion studio crafting motion graphics, Lottie animations, 2D/3D, and video for brands that want to be remembered.">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+  @font-face{
+    font-family:'Grift'; font-weight:600; font-style:normal; font-display:swap;
+    src:url('assets/fonts/Grift-SemiBold.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Grift'; font-weight:700; font-style:normal; font-display:swap;
+    src:url('assets/fonts/Grift-Bold.woff2') format('woff2'), url('assets/fonts/Grift-Bold.woff') format('woff');
+  }
+  @font-face{
+    font-family:'Grift'; font-weight:900; font-style:normal; font-display:swap;
+    src:url('assets/fonts/Grift-Black.ttf') format('truetype');
+  }
+
+  :root{
+    --bg:#F7F3EA;
+    --bg-soft:#EFE9DA;
+    --ink:#18141F;
+    --ink-dim:rgba(24,20,31,.62);
+    --ink-faint:rgba(24,20,31,.36);
+    --coral:#AE3B67;
+    --violet:#331335;
+    --lime:#8FB93A;
+    --surface:#FFFFFF;
+    --glass-bg:rgba(255,255,255,.55);
+    --glass-bg-hover:rgba(255,255,255,.82);
+    --glass-border:rgba(24,20,31,.10);
+    --grad: linear-gradient(135deg, var(--coral), var(--violet));
+    --grad-soft: linear-gradient(135deg, rgba(255,90,54,.14), rgba(108,92,224,.14));
+    --ease: cubic-bezier(.16,.84,.44,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--coral); color:#fff;}
+
+  h1,h2,h3,h4, .display{
+    font-family:'Grift', sans-serif;
+    letter-spacing:-.015em;
+    line-height:1.04;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    font-weight:500;
+  }
+  .accent{color:var(--coral);}
+  .text-grad{
+    background:linear-gradient(100deg, var(--coral), var(--violet), var(--coral));
+    background-size:220% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:gradientMove 5s ease-in-out infinite;
+  }
+  @keyframes gradientMove{
+    0%,100%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+  }
+  a{color:inherit; text-decoration:none;}
+
+  .container-xl{max-width:1320px;}
+
+  /* ---------- grain overlay ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:2; opacity:.035; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:1.1rem 0;
+    transition:background .4s var(--ease), border-color .4s var(--ease), padding .3s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(247,243,234,.75);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--glass-border);
+    padding:.75rem 0;
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    font-family:'Grift', sans-serif; font-weight:700; font-size:1.3rem; letter-spacing:-.01em;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .logo-mark{width:20px; height:20px; display:inline-block; flex-shrink:0;}
+  .logo-mark svg{width:100%; height:100%; display:block;}
+  .nav-links{display:flex; align-items:center; gap:2.2rem;}
+  .nav-links a{
+    font-family:'JetBrains Mono', monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-dim); transition:color .25s;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px; background:var(--coral); transition:width .3s var(--ease);
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  .lang-toggle{
+    display:flex; align-items:center; border:1px solid var(--glass-border); border-radius:999px; padding:3px; position:relative; font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.08em;
+  }
+  .lang-toggle button{
+    background:none; border:none; color:var(--ink-dim); padding:.3rem .65rem; border-radius:999px; cursor:pointer; position:relative; z-index:1; transition:color .3s;
+  }
+  .lang-toggle button.active{color:#fff;}
+  .lang-pill{
+    position:absolute; top:3px; left:3px; width:calc(50% - 3px); height:calc(100% - 6px); background:var(--ink); border-radius:999px; transition:transform .3s var(--ease); z-index:0;
+  }
+  .lang-toggle[data-lang="es"] .lang-pill{transform:translateX(100%);}
+
+  .btn-glow{
+    background:var(--grad); color:#fff; font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em;
+    padding:.65rem 1.3rem; border-radius:999px; border:none; display:inline-flex; align-items:center; gap:.5rem;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease); font-weight:500;
+  }
+  .btn-glow:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(255,90,54,.4); color:#fff;}
+
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; z-index:60;}
+  .burger span{width:22px; height:2px; background:var(--ink); transition:.3s;}
+
+  /* ---------- mobile overlay menu ---------- */
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--bg); z-index:55; display:flex; flex-direction:column; justify-content:center; padding:2rem;
+    transform:translateY(-100%); transition:transform .5s var(--ease); gap:1.5rem;
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{font-family:'Grift',sans-serif; font-size:2rem; font-weight:600;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:center; padding-top:6rem; overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 78% 18%, rgba(108,92,224,.14), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 12% 85%, rgba(255,90,54,.12), transparent 60%);
+  }
+  .hero-visual{
+    position:relative; width:100%; max-width:460px; margin:2.8rem auto 0; z-index:1;
+  }
+  .hero-visual-glow{
+    position:absolute; inset:-14%; z-index:0; border-radius:50%; filter:blur(70px); opacity:.5;
+    background:conic-gradient(from 120deg, var(--coral), var(--violet), var(--lime), var(--coral));
+    animation:glowSpin 16s linear infinite;
+  }
+  @keyframes glowSpin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .hero-visual-card{
+    position:relative; z-index:1; border-radius:28px; overflow:hidden; border:1px solid var(--glass-border);
+    box-shadow:0 44px 90px -32px rgba(24,20,31,.4); background:#EDEBE6;
+    opacity:0; transform:scale(.94); animation:heroCardIn 1.1s .3s var(--ease) forwards;
+  }
+  @keyframes heroCardIn{ to{opacity:1; transform:scale(1);} }
+  .hero-visual-card video{width:100%; aspect-ratio:16/9; object-fit:cover; display:block;}
+  .hero-visual-tag{
+    position:absolute; left:1rem; bottom:1rem; z-index:2;
+    background:rgba(18,15,25,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:.4rem .9rem;
+    font-family:'JetBrains Mono',monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:#fff;
+  }
+  @media (min-width:992px){
+    .hero-visual{
+      position:absolute; right:4%; top:50%; width:min(40vw, 560px); max-width:none; margin:0;
+      transform:translateY(-50%); will-change:transform; transition:transform .1s linear;
+    }
+  }
+  .hero-content{position:relative; z-index:2;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.6rem; color:var(--ink-dim); margin-bottom:1.6rem;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--coral);}
+  .hero h1{
+    font-size:clamp(2.4rem, 5.4vw, 5.6rem); font-weight:900; max-width:100%; color:var(--ink);
+  }
+  .hero-sub{
+    font-size:clamp(1rem,1.6vw,1.2rem); color:var(--ink-dim); max-width:44ch; margin-top:1.6rem; line-height:1.55;
+  }
+  .hero-ctas{display:flex; align-items:center; gap:1.8rem; margin-top:2.6rem; flex-wrap:wrap;}
+  .link-underline{
+    font-family:'JetBrains Mono',monospace; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-dim);
+    border-bottom:1px solid var(--glass-border); padding-bottom:3px; transition:color .3s, border-color .3s;
+  }
+  .link-underline:hover{color:var(--ink); border-color:var(--ink);}
+  .scroll-cue{
+    position:absolute; bottom:2.4rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.6rem; z-index:2;
+  }
+  .scroll-cue .line{width:1px; height:38px; background:linear-gradient(var(--ink-faint), transparent); animation:scrollline 2s infinite;}
+  @keyframes scrollline{0%{opacity:0; transform:scaleY(0); transform-origin:top;} 40%{opacity:1; transform:scaleY(1); transform-origin:top;} 100%{opacity:0; transform:scaleY(1); transform-origin:bottom;}}
+
+  /* ---------- proof marquee ---------- */
+  .proof{padding:3.4rem 0; border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border); position:relative; z-index:2; background:var(--bg);}
+  .marquee-track{display:flex; gap:4.5rem; white-space:nowrap; animation:marquee 26s linear infinite; width:max-content;}
+  .marquee-track span{
+    font-family:'Grift',sans-serif; font-weight:600; font-size:1.15rem; color:var(--ink-faint); letter-spacing:.01em;
+  }
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ---------- section shell ---------- */
+  section{position:relative; z-index:2;}
+  .section-pad{padding:7rem 0;}
+  .section-head{margin-bottom:3.5rem; max-width:38rem;}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem); font-weight:600;}
+  .section-head p{color:var(--ink-dim); margin-top:1rem; font-size:1.05rem;}
+
+  /* ---------- work grid ---------- */
+  .work-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:1.1rem;}
+  .work-card{
+    grid-column:span 2; border-radius:20px; overflow:hidden; position:relative; border:1px solid var(--glass-border);
+    background:var(--surface); min-height:340px; display:flex; flex-direction:column; justify-content:flex-end;
+    transition:transform .5s var(--ease), border-color .4s, box-shadow .4s var(--ease);
+    cursor:pointer;
+  }
+  .work-card:hover{transform:translateY(-6px); border-color:var(--glass-border); box-shadow:0 24px 46px -22px rgba(24,20,31,.28);}
+  .work-card.wide{grid-column:span 4;}
+  .work-thumb{position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); background:var(--bg-soft);}
+  .work-card:hover .work-thumb{transform:scale(1.05);}
+  .work-thumb-overlay{position:absolute; inset:0; z-index:0; background:linear-gradient(0deg, rgba(18,15,25,.86) 10%, rgba(18,15,25,.18) 58%, rgba(18,15,25,.02));}
+  .work-body{position:relative; z-index:1; padding:1.6rem; color:#fff;}
+  .work-tag{font-family:'JetBrains Mono',monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.72);}
+  .work-title{font-family:'Grift',sans-serif; font-weight:600; font-size:1.4rem; margin-top:.4rem; color:#fff;}
+  .work-desc{color:rgba(255,255,255,.78); font-size:.9rem; margin-top:.35rem; max-width:34ch;}
+  .work-link{
+    display:inline-flex; align-items:center; gap:.4rem; margin-top:1rem; font-family:'JetBrains Mono',monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; opacity:0; transform:translateY(6px); transition:.35s var(--ease); color:#fff;
+  }
+  .work-card:hover .work-link{opacity:1; transform:translateY(0);}
+
+  /* ---------- capabilities ---------- */
+  .cap-card{
+    background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:18px; padding:2.2rem; height:100%;
+    backdrop-filter:blur(10px); transition:background .35s, transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .cap-card:hover{background:var(--glass-bg-hover); transform:translateY(-4px); box-shadow:0 20px 40px -24px rgba(24,20,31,.22);}
+  .cap-icon{width:42px; height:42px; border-radius:11px; background:var(--grad); display:flex; align-items:center; justify-content:center; margin-bottom:1.4rem;}
+  .cap-card h3{font-size:1.25rem; font-weight:600;}
+  .cap-card p{color:var(--ink-dim); margin-top:.7rem; font-size:.95rem; line-height:1.55;}
+
+  /* ---------- tools ---------- */
+  .tools-grid{display:flex; flex-wrap:wrap; gap:.7rem;}
+  .tool-pill{
+    display:inline-flex; align-items:center; gap:.65rem;
+    background:var(--surface); border:1px solid var(--glass-border); border-radius:999px; padding:.55rem 1.3rem .55rem .55rem;
+    font-family:'Grift',sans-serif; font-weight:500; font-size:.92rem; color:var(--ink);
+    transition:transform .3s var(--ease), background .3s, box-shadow .3s var(--ease);
+  }
+  .tool-pill:hover{transform:translateY(-2px); box-shadow:0 14px 28px -18px rgba(24,20,31,.3);}
+  .tool-icon{
+    width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:.68rem; color:#fff; letter-spacing:0;
+  }
+  .tool-pill.ai{background:var(--grad); color:#fff; border:none; padding:.6rem 1.3rem;}
+
+  /* ---------- process ---------- */
+  .process-row{display:flex; border-top:1px solid var(--glass-border);}
+  .process-item{flex:1; padding:2.4rem 1.6rem; border-right:1px solid var(--glass-border); position:relative;}
+  .process-item:last-child{border-right:none;}
+  .process-num{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--coral); letter-spacing:.1em;}
+  .process-item h3{font-size:1.15rem; font-weight:600; margin-top:1rem;}
+  .process-item p{color:var(--ink-dim); font-size:.9rem; margin-top:.6rem; line-height:1.55;}
+
+  /* ---------- stats ---------- */
+  .stats-band{
+    background:var(--bg-soft); border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border);
+  }
+  .stat{text-align:center; padding:2.6rem 1rem;}
+  .stat-num{font-family:'Grift',sans-serif; font-weight:700; font-size:clamp(2rem,3.4vw,3rem);}
+  .stat-label{font-family:'JetBrains Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-dim); margin-top:.5rem;}
+
+  .industries-band{background:var(--bg); padding:3.6rem 0;}
+  .industries-row{text-align:center;}
+  .industry-pills{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin-top:1.3rem;}
+  .industry-pill{
+    background:var(--surface); border:1px solid var(--glass-border); border-radius:999px; padding:.55rem 1.25rem;
+    font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim);
+  }
+
+  /* ---------- cta ---------- */
+  .cta-card{
+    background:var(--grad-soft); border:1px solid var(--glass-border); border-radius:26px; padding:clamp(2.4rem,6vw,5rem); text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-card h2{font-size:clamp(1.8rem,4vw,3rem); font-weight:600; max-width:20ch; margin:0 auto;}
+  .cta-card p{color:var(--ink-dim); max-width:40ch; margin:1.2rem auto 0;}
+  .cta-actions{display:flex; align-items:center; justify-content:center; gap:1.6rem; margin-top:2.2rem; flex-wrap:wrap;}
+  .cta-email{font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--ink-dim); border-bottom:1px solid var(--glass-border); padding-bottom:2px;}
+
+  /* ---------- footer ---------- */
+  footer{padding:4.5rem 0 2.5rem; border-top:1px solid var(--glass-border);}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:2.5rem; padding-bottom:3rem;}
+  .footer-links{display:flex; gap:2.4rem; flex-wrap:wrap;}
+  .footer-links a{font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-dim); transition:color .3s;}
+  .footer-links a:hover{color:var(--ink);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:2rem; border-top:1px solid var(--glass-border); flex-wrap:wrap; gap:1.2rem;
+    color:var(--ink-faint); font-family:'JetBrains Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.06em;
+  }
+  .socials{display:flex; gap:1.2rem;}
+  .socials a{color:var(--ink-dim);}
+  .socials a:hover{color:var(--coral);}
+
+  /* ---------- video modal ---------- */
+  .vmodal{
+    position:fixed; inset:0; z-index:80; background:rgba(18,15,25,.9); display:none; align-items:center; justify-content:center; padding:1.5rem;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .vmodal.open{display:flex;}
+  .vmodal-inner{width:100%; max-width:1040px; position:relative;}
+  .vmodal video{width:100%; border-radius:14px; display:block; background:#000;}
+  .vmodal-close{
+    position:absolute; top:-3.2rem; right:0; background:none; border:1px solid rgba(255,255,255,.3); color:#fff; width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1.1rem; transition:.3s;
+  }
+  .vmodal-close:hover{background:#fff; color:var(--ink);}
+  .vmodal-meta{color:#fff; margin-top:1rem;}
+  .vmodal-meta .mono{color:rgba(255,255,255,.6);}
+  .vmodal-meta h3{font-size:1.3rem; margin-top:.3rem;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- focus ---------- */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--violet); outline-offset:3px; border-radius:4px;}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:991.98px){
+    .nav-links, .lang-toggle.desktop-only{display:none;}
+    .burger{display:flex;}
+    .work-card, .work-card.wide{grid-column:span 6;}
+    .process-row{flex-direction:column;}
+    .process-item{border-right:none; border-bottom:1px solid var(--glass-border);}
+    .hero{flex-direction:column; align-items:stretch; padding-bottom:3rem; min-height:auto;}
+    .scroll-cue{position:relative; bottom:auto; margin-top:2.5rem;}
+  }
+  @media (max-width:575.98px){
+    .hero{padding-top:5.5rem;}
+    .hero h1{font-size:clamp(1.6rem, 7.4vw, 2.5rem);}
+    .hero-ctas{gap:1.2rem;}
+    .footer-top{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="container-xl">
+    <div class="nav-inner">
+      <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100.176 49.5013C149.72 49.501 194.683 -4.31116 199.679 0.277643C204.675 4.86636 149.719 49.5016 149.719 99.5599C149.719 149.618 195.932 187.413 190.936 191.751C185.939 196.088 149.719 150.036 99.3433 150.035C50.2169 150.035 4.68523 204.68 0.256377 199.677C-4.17126 194.672 50.2163 149.618 50.2163 99.5599C50.2162 49.5024 5.25709 13.2086 9.41556 9.03839C13.5756 4.86909 50.6328 49.5013 100.176 49.5013ZM68.1958 68.2122C67.9614 68.1673 67.6398 68.1725 67.3911 68.4183C67.1954 68.6119 67.2151 68.8586 67.2271 68.9456C67.2425 69.0574 67.2819 69.167 67.3199 69.2581C67.3983 69.4463 67.5266 69.68 67.6831 69.9427C67.9996 70.4737 68.4843 71.2096 69.0718 72.1028C70.2528 73.8986 71.8803 76.3806 73.5269 79.3177C76.8279 85.206 80.1684 92.8586 80.1685 100.392C80.1685 107.921 76.7517 115.411 73.4097 121.222C71.7412 124.123 70.1051 126.583 68.9331 128.418C68.3515 129.329 67.8756 130.1 67.5757 130.687C67.4271 130.978 67.3081 131.25 67.2456 131.486C67.1937 131.682 67.1308 132.03 67.3443 132.313C67.5756 132.619 67.9265 132.619 68.145 132.576C68.3656 132.533 68.6046 132.423 68.8394 132.295C69.318 132.034 69.9524 131.597 70.7105 131.063C72.2445 129.982 74.3779 128.438 77.0825 126.854C82.4899 123.687 90.1586 120.374 99.7339 120.374C109.313 120.374 117.063 123.609 122.509 126.736C125.232 128.299 127.376 129.833 128.888 130.924C129.637 131.465 130.251 131.911 130.696 132.189C130.913 132.325 131.126 132.443 131.312 132.506C131.403 132.537 131.531 132.57 131.67 132.559C131.831 132.546 132.017 132.472 132.139 132.29C132.251 132.124 132.256 131.948 132.242 131.83C132.227 131.712 132.189 131.601 132.149 131.509C132.068 131.323 131.936 131.11 131.783 130.883C131.472 130.425 130.996 129.807 130.426 129.059C129.278 127.55 127.696 125.442 126.095 122.772C122.893 117.431 119.623 109.854 119.623 100.392C119.623 86.7221 126.784 76.9936 130.317 72.2415C130.705 71.72 130.969 71.2514 131.096 70.8558C131.209 70.504 131.275 69.9957 130.9 69.6644C130.719 69.5049 130.498 69.4506 130.3 69.4466C130.105 69.4427 129.9 69.4859 129.7 69.554C129.299 69.6904 128.825 69.9578 128.301 70.3431C123.509 73.8685 113.516 80.7288 99.7339 80.7288C90.1625 80.7287 82.5779 77.3405 77.2115 74.095C74.526 72.4709 72.4034 70.8878 70.8511 69.7747C70.0841 69.2247 69.4342 68.7734 68.9302 68.5023C68.681 68.3682 68.4297 68.2571 68.1958 68.2122Z" fill="#18141F"/></svg></span>Made Moving</a>
+
+      <div class="nav-links">
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#studio" data-i18n="nav.studio">Studio</a>
+        <a href="#process" data-i18n="nav.process">Process</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:1.1rem;">
+        <div class="lang-toggle desktop-only" id="langToggle" data-lang="en">
+          <div class="lang-pill"></div>
+          <button type="button" data-set-lang="en" class="active">EN</button>
+          <button type="button" data-set-lang="es">ES</button>
+        </div>
+        <a href="#contact" class="btn-glow d-none d-lg-inline-flex" data-i18n="nav.cta">Let's make it move →</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" data-i18n="nav.work">Work</a>
+  <a href="#studio" data-i18n="nav.studio">Studio</a>
+  <a href="#process" data-i18n="nav.process">Process</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+  <div class="lang-toggle" id="langToggleMobile" data-lang="en" style="width:fit-content; margin-top:1rem;">
+    <div class="lang-pill"></div>
+    <button type="button" data-set-lang="en" class="active">EN</button>
+    <button type="button" data-set-lang="es">ES</button>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="container-xl hero-content">
+    <div class="row">
+      <div class="col-xl-8 col-lg-9">
+        <h1 data-i18n-html="hero.title" style="margin-top:1.4rem;">Make it <span class="text-grad">move</span>.<br>Make it <span class="text-grad">memorable</span>.</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Motion graphics, 2D/3D, Lottie, and visual storytelling for brands that want people to stop, watch, and remember.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-glow" data-i18n="hero.ctaPrimary">Let's make it move →</a>
+          <a href="#work" class="link-underline" data-i18n="hero.ctaSecondary">See the work ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" id="heroVisual">
+    <div class="hero-visual-glow" aria-hidden="true"></div>
+    <div class="hero-visual-card">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/hero/mm-symbol-poster.jpg">
+        <source src="assets/hero/mm-symbol.mp4" type="video/mp4">
+      </video>
+      <span class="hero-visual-tag" data-i18n="hero.visualTag">The symbol, in motion</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span class="mono" data-i18n="hero.scroll">Scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<!-- ================= PROOF MARQUEE ================= -->
+<div class="proof">
+  <div class="container-xl">
+    <p class="mono" style="color:var(--ink-faint); margin-bottom:1.6rem;" data-i18n="proof.label">Recently launched</p>
+  </div>
+  <div class="marquee-track">
+    <span>COSINE</span><span>ÖSTA</span><span>POLYPERCEPTION</span><span>SOCIAL ARENA</span><span>VOICEPANEL</span>
+    <span>COSINE</span><span>ÖSTA</span><span>POLYPERCEPTION</span><span>SOCIAL ARENA</span><span>VOICEPANEL</span>
+  </div>
+</div>
+
+<!-- ================= WORK ================= -->
+<section id="work" class="section-pad">
+  <div class="container-xl">
+    <div class="section-head reveal">
+      <span class="mono" style="color:var(--coral);" data-i18n="work.eyebrow">Selected Work</span>
+      <h2 style="margin-top:.8rem;" data-i18n="work.title">A handful of things we're proud of.</h2>
+      <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the launch film.</p>
+    </div>
+
+    <div class="work-grid">
+
+      <div class="work-card wide reveal" data-project="cosine">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/cosine.jpg">
+          <source src="assets/loop/cosine.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p1.tag">Motion Graphics</span>
+          <h3 class="work-title">Cosine</h3>
+          <p class="work-desc" data-i18n="work.p1.desc">Launch film for an AI product manager that turns bug reports into shipped fixes.</p>
+          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="osta">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/osta.jpg">
+          <source src="assets/loop/osta.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p2.tag">Kinetic Typography</span>
+          <h3 class="work-title">ÖSTA</h3>
+          <p class="work-desc" data-i18n="work.p2.desc">Launch film for a marketplace that kills padded invoices — real bids, no neighborhood markups.</p>
+          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="polyperception">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/polyperception.jpg">
+          <source src="assets/loop/polyperception.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p3.tag">Brand Reveal &amp; Motion</span>
+          <h3 class="work-title">PolyPerception</h3>
+          <p class="work-desc" data-i18n="work.p3.desc">Launch film for AI-powered waste flow monitoring for facilities that need to see what they're really processing.</p>
+          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="social-arena">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/social-arena.jpg">
+          <source src="assets/loop/social-arena.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p4.tag">2D Illustration &amp; Motion</span>
+          <h3 class="work-title">Social Arena</h3>
+          <p class="work-desc" data-i18n="work.p4.desc">Launch film for social listening that reads the whole conversation, not just the mentions.</p>
+          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="januslabs">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/januslabs.jpg">
+          <source src="assets/loop/januslabs.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p6.tag">Brand Film</span>
+          <h3 class="work-title">JanusLabs</h3>
+          <p class="work-desc" data-i18n="work.p6.desc">Brand film for an AI agent platform — from logo reveal to agents at work.</p>
+          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card wide reveal" data-project="voicepanel">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/voicepanel.jpg">
+          <source src="assets/loop/voicepanel.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p5.tag">Motion Graphics</span>
+          <h3 class="work-title">Voicepanel</h3>
+          <p class="work-desc" data-i18n="work.p5.desc">Launch film for voice-led interviews that let you build products with the people who'll use them.</p>
+          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="amp-sleep">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/amp-sleep.jpg">
+          <source src="assets/loop/amp-sleep.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p7.tag">Motion Graphics</span>
+          <h3 class="work-title">AMP UP — Sleep Mode</h3>
+          <p class="work-desc" data-i18n="work.p7.desc">Product video for a sleep-support gummy, cut for paid social.</p>
+          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="amp-creatine">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/amp-creatine.jpg">
+          <source src="assets/loop/amp-creatine.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p8.tag">Motion Graphics</span>
+          <h3 class="work-title">AMP UP — Creatine</h3>
+          <p class="work-desc" data-i18n="work.p8.desc">Product video for a creatine gummy that skips the powder-and-shaker routine.</p>
+          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="levers">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/levers.jpg">
+          <source src="assets/loop/levers.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p9.tag">Lottie Animation</span>
+          <h3 class="work-title">Levers</h3>
+          <p class="work-desc" data-i18n="work.p9.desc">Web Lottie animations for a sales AI platform — lead cards, agent states, live calls.</p>
+          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
+        </div>
+      </div>
+
+      <div class="work-card reveal" data-project="supademo">
+        <video class="work-thumb" muted loop playsinline preload="none" poster="assets/poster/supademo.jpg">
+          <source src="assets/loop/supademo.mp4" type="video/mp4">
+        </video>
+        <div class="work-thumb-overlay"></div>
+        <div class="work-body">
+          <span class="work-tag" data-i18n="work.p10.tag">Lottie Animation</span>
+          <h3 class="work-title">Supademo</h3>
+          <p class="work-desc" data-i18n="work.p10.desc">Web Lottie animations for an interactive product-demo platform's homepage.</p>
+          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="container-xl section-pad" style="padding-top:0; padding-bottom:0;">
+    <div class="section-head reveal">
+      <span class="mono" style="color:var(--coral);" data-i18n="process.eyebrow">How We Work</span>
+      <h2 style="margin-top:.8rem;" data-i18n="process.title">Five steps. No mystery.</h2>
+    </div>
+  </div>
+  <div class="container-xl" style="padding-bottom:4.5rem;">
+    <div class="process-row reveal">
+      <div class="process-item">
+        <span class="process-num">01</span>
+        <h3 data-i18n="process.s1.title">Listen</h3>
+        <p data-i18n="process.s1.desc">We start by listening — your goals, your deadline, and what success looks like for this project.</p>
+      </div>
+      <div class="process-item">
+        <span class="process-num">02</span>
+        <h3 data-i18n="process.s2.title">Understand &amp; Script</h3>
+        <p data-i18n="process.s2.desc">We dig into your business, ask the right questions, and structure a script or narrative together with you.</p>
+      </div>
+      <div class="process-item">
+        <span class="process-num">03</span>
+        <h3 data-i18n="process.s3.title">Storyboard</h3>
+        <p data-i18n="process.s3.desc">A visual storyboard in Figma shows exactly how it'll look — you adjust it before a single frame gets animated.</p>
+      </div>
+      <div class="process-item">
+        <span class="process-num">04</span>
+        <h3 data-i18n="process.s4.title">Animate</h3>
+        <p data-i18n="process.s4.desc">Once the storyboard is approved, we animate — 2D, 3D, or Lottie, whatever the story needs.</p>
+      </div>
+      <div class="process-item">
+        <span class="process-num">05</span>
+        <h3 data-i18n="process.s5.title">Launch</h3>
+        <p data-i18n="process.s5.desc">Delivered optimized for wherever it's going — social media, your site, or any output you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES / STUDIO ================= -->
+<section id="studio" class="section-pad" style="padding-top:0;">
+  <div class="container-xl">
+    <div class="section-head reveal">
+      <span class="mono" style="color:var(--coral);" data-i18n="cap.eyebrow">What We Do</span>
+      <h2 style="margin-top:.8rem;" data-i18n="cap.title">Four crafts. One obsession: motion.</h2>
+      <p data-i18n="cap.sub">The same team storyboards, animates, and ships — nothing gets lost in a handoff.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-3 col-sm-6 reveal">
+        <div class="cap-card">
+          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="#fff"/></svg></div>
+          <h3 data-i18n="cap.c1.title">Motion Graphics &amp; Video</h3>
+          <p data-i18n="cap.c1.desc">Explainers, launch films, and edits built to survive a scroll-happy feed.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 reveal">
+        <div class="cap-card">
+          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 18c4-10 12-10 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="18" r="1.6" fill="#fff"/><circle cx="20" cy="18" r="1.6" fill="#fff"/></svg></div>
+          <h3 data-i18n="cap.c2.title">Lottie &amp; Microinteractions</h3>
+          <p data-i18n="cap.c2.desc">Lightweight web animation that makes an interface feel alive — without wrecking load times.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 reveal">
+        <div class="cap-card">
+          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 6.5L12 11l8-4.5M12 11v9" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <h3 data-i18n="cap.c3.title">2D &amp; 3D Animation</h3>
+          <p data-i18n="cap.c3.desc">Character animation and 3D loops that give a brand a way of moving, not just a look.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 reveal">
+        <div class="cap-card">
+          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 data-i18n="cap.c4.title">Illustration</h3>
+          <p data-i18n="cap.c4.desc">Style frames and illustration systems built to animate — not just sit flat on a page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOOLS ================= -->
+<section class="section-pad" style="padding-top:0; padding-bottom:3rem;">
+  <div class="container-xl">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5 reveal">
+        <span class="mono" style="color:var(--coral);" data-i18n="tools.eyebrow">Tools of the Trade</span>
+        <h2 style="margin-top:.8rem; font-size:clamp(1.6rem,2.6vw,2.1rem); font-weight:600;" data-i18n="tools.title">Real software. Real craft. AI where it earns its place.</h2>
+        <p style="color:var(--ink-dim); margin-top:1rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.</p>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="tools-grid">
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#3F1D75,#9999FF);">Ae</span>
+            After Effects
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#00005B,#4B9EFF);">Pr</span>
+            Premiere Pro
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#00005B,#00E5B0);">Au</span>
+            Audition
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:conic-gradient(from 200deg,#0ACF83,#A259FF,#F24E1E,#FF7262,#1ABCFE);">Fi</span>
+            Figma
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#011A3C,#1E8FD9);">C4</span>
+            Cinema 4D
+          </div>
+          <div class="tool-pill ai" data-i18n="tools.ai">AI-friendly ✦</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="stats-band">
+  <div class="container-xl">
+    <div class="row g-0 reveal" style="max-width:640px; margin:0 auto;">
+      <div class="col-6 stat" style="border-right:1px solid var(--glass-border);">
+        <div class="stat-num">10+</div>
+        <div class="stat-label" data-i18n="stats.s1">Years in business</div>
+      </div>
+      <div class="col-6 stat">
+        <div class="stat-num">100+</div>
+        <div class="stat-label" data-i18n="stats.s2">Projects shipped</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="industries-band">
+  <div class="container-xl">
+    <div class="industries-row reveal">
+      <span class="mono" style="color:var(--ink-faint);" data-i18n="stats.industriesLabel">Industries we've worked in</span>
+      <div class="industry-pills">
+        <span class="industry-pill" data-i18n="stats.ind1">Healthcare</span>
+        <span class="industry-pill" data-i18n="stats.ind2">AI &amp; Tech</span>
+        <span class="industry-pill" data-i18n="stats.ind3">Y Combinator Startups</span>
+        <span class="industry-pill" data-i18n="stats.ind4">Automotive — Toyota</span>
+        <span class="industry-pill" data-i18n="stats.ind5">United States</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CTA ================= -->
+<section class="section-pad" id="contact" style="padding-top:0;">
+  <div class="container-xl">
+    <div class="cta-card reveal">
+      <h2 data-i18n="cta.title">Have a project that needs a form?</h2>
+      <p data-i18n="cta.sub">Tell us what you're building. We'll tell you if we're the right studio for it — usually within 48 hours.</p>
+      <div class="cta-actions">
+        <a href="mailto:hello@mademoving.studio" class="btn-glow" data-i18n="cta.button">Let's make it move →</a>
+        <a href="mailto:hello@mademoving.studio" class="cta-email">hello@mademoving.studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container-xl">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100.176 49.5013C149.72 49.501 194.683 -4.31116 199.679 0.277643C204.675 4.86636 149.719 49.5016 149.719 99.5599C149.719 149.618 195.932 187.413 190.936 191.751C185.939 196.088 149.719 150.036 99.3433 150.035C50.2169 150.035 4.68523 204.68 0.256377 199.677C-4.17126 194.672 50.2163 149.618 50.2163 99.5599C50.2162 49.5024 5.25709 13.2086 9.41556 9.03839C13.5756 4.86909 50.6328 49.5013 100.176 49.5013ZM68.1958 68.2122C67.9614 68.1673 67.6398 68.1725 67.3911 68.4183C67.1954 68.6119 67.2151 68.8586 67.2271 68.9456C67.2425 69.0574 67.2819 69.167 67.3199 69.2581C67.3983 69.4463 67.5266 69.68 67.6831 69.9427C67.9996 70.4737 68.4843 71.2096 69.0718 72.1028C70.2528 73.8986 71.8803 76.3806 73.5269 79.3177C76.8279 85.206 80.1684 92.8586 80.1685 100.392C80.1685 107.921 76.7517 115.411 73.4097 121.222C71.7412 124.123 70.1051 126.583 68.9331 128.418C68.3515 129.329 67.8756 130.1 67.5757 130.687C67.4271 130.978 67.3081 131.25 67.2456 131.486C67.1937 131.682 67.1308 132.03 67.3443 132.313C67.5756 132.619 67.9265 132.619 68.145 132.576C68.3656 132.533 68.6046 132.423 68.8394 132.295C69.318 132.034 69.9524 131.597 70.7105 131.063C72.2445 129.982 74.3779 128.438 77.0825 126.854C82.4899 123.687 90.1586 120.374 99.7339 120.374C109.313 120.374 117.063 123.609 122.509 126.736C125.232 128.299 127.376 129.833 128.888 130.924C129.637 131.465 130.251 131.911 130.696 132.189C130.913 132.325 131.126 132.443 131.312 132.506C131.403 132.537 131.531 132.57 131.67 132.559C131.831 132.546 132.017 132.472 132.139 132.29C132.251 132.124 132.256 131.948 132.242 131.83C132.227 131.712 132.189 131.601 132.149 131.509C132.068 131.323 131.936 131.11 131.783 130.883C131.472 130.425 130.996 129.807 130.426 129.059C129.278 127.55 127.696 125.442 126.095 122.772C122.893 117.431 119.623 109.854 119.623 100.392C119.623 86.7221 126.784 76.9936 130.317 72.2415C130.705 71.72 130.969 71.2514 131.096 70.8558C131.209 70.504 131.275 69.9957 130.9 69.6644C130.719 69.5049 130.498 69.4506 130.3 69.4466C130.105 69.4427 129.9 69.4859 129.7 69.554C129.299 69.6904 128.825 69.9578 128.301 70.3431C123.509 73.8685 113.516 80.7288 99.7339 80.7288C90.1625 80.7287 82.5779 77.3405 77.2115 74.095C74.526 72.4709 72.4034 70.8878 70.8511 69.7747C70.0841 69.2247 69.4342 68.7734 68.9302 68.5023C68.681 68.3682 68.4297 68.2571 68.1958 68.2122Z" fill="#18141F"/></svg></span>Made Moving</a>
+        <p style="color:var(--ink-faint); font-size:.85rem; margin-top:1rem; max-width:24ch;" data-i18n="footer.tag">We animate the parts of your brand worth remembering.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#studio" data-i18n="nav.studio">Studio</a>
+        <a href="#process" data-i18n="nav.process">Process</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div class="lang-toggle" id="langToggleFooter" data-lang="en" style="width:fit-content;">
+        <div class="lang-pill"></div>
+        <button type="button" data-set-lang="en" class="active">EN</button>
+        <button type="button" data-set-lang="es">ES</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copy">© 2026 Made Moving Studio. All rights reserved.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="LinkedIn">LI</a>
+        <a href="#" aria-label="Vimeo">VM</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= VIDEO MODAL ================= -->
+<div class="vmodal" id="vmodal">
+  <div class="vmodal-inner">
+    <button class="vmodal-close" id="vmodalClose" aria-label="Close">✕</button>
+    <video id="vmodalVideo" controls playsinline></video>
+    <div class="vmodal-meta">
+      <span class="mono" id="vmodalTag"></span>
+      <h3 id="vmodalTitle"></h3>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+  // ---------- i18n ----------
+  const dict = {
+    "nav.work":{en:"Work", es:"Trabajo"},
+    "nav.studio":{en:"Studio", es:"Estudio"},
+    "nav.process":{en:"Process", es:"Proceso"},
+    "nav.contact":{en:"Contact", es:"Contacto"},
+    "nav.cta":{en:"Let's make it move →", es:"Hagamos que se mueva →"},
+
+    "hero.eyebrow":{en:"Creative &amp; Motion Studio", es:"Estudio Creativo y de Motion"},
+    "hero.sub":{en:"Motion graphics, 2D/3D, Lottie, and visual storytelling for brands that want people to stop, watch, and remember.", es:"Motion graphics, 2D/3D, Lottie y storytelling visual para marcas que quieren que la gente se detenga, mire y recuerde."},
+    "hero.ctaPrimary":{en:"Let's make it move →", es:"Hagamos que se mueva →"},
+    "hero.ctaSecondary":{en:"See the work ↓", es:"Ver el trabajo ↓"},
+    "hero.scroll":{en:"Scroll", es:"Desplázate"},
+    "hero.visualTag":{en:"The symbol, in motion", es:"El símbolo, en movimiento"},
+
+    "proof.label":{en:"Recently launched", es:"Lanzado recientemente"},
+
+    "work.eyebrow":{en:"Selected Work", es:"Trabajo Seleccionado"},
+    "work.title":{en:"A handful of things we're proud of.", es:"Algunas cosas de las que estamos orgullosos."},
+    "work.sub":{en:"Every project below shipped and launched — click a card to watch the launch film.", es:"Cada proyecto de abajo se lanzó — haz clic en una tarjeta para ver el video de lanzamiento."},
+    "work.view":{en:"Watch it in motion ↗", es:"Ver en movimiento ↗"},
+
+    "work.p1.tag":{en:"Motion Graphics", es:"Motion Graphics"},
+    "work.p1.desc":{en:"Launch film for an AI product manager that turns bug reports into shipped fixes.", es:"Video de lanzamiento para un gestor de producto con IA que convierte reportes de bugs en fixes enviados."},
+    "work.p2.tag":{en:"Kinetic Typography", es:"Tipografía Cinética"},
+    "work.p2.desc":{en:"Launch film for a marketplace that kills padded invoices — real bids, no neighborhood markups.", es:"Video de lanzamiento para un marketplace que elimina las facturas infladas — cotizaciones reales, sin sobreprecios por vecindario."},
+    "work.p3.tag":{en:"Brand Reveal &amp; Motion", es:"Brand Reveal y Motion"},
+    "work.p3.desc":{en:"Launch film for AI-powered waste flow monitoring for facilities that need to see what they're really processing.", es:"Video de lanzamiento para monitoreo de flujo de residuos con IA, para plantas que necesitan ver realmente qué están procesando."},
+    "work.p4.tag":{en:"2D Illustration &amp; Motion", es:"Ilustración 2D y Motion"},
+    "work.p4.desc":{en:"Launch film for social listening that reads the whole conversation, not just the mentions.", es:"Video de lanzamiento para una escucha social que lee toda la conversación, no solo las menciones."},
+    "work.p5.tag":{en:"Motion Graphics", es:"Motion Graphics"},
+    "work.p5.desc":{en:"Launch film for voice-led interviews that let you build products with the people who'll use them.", es:"Video de lanzamiento para entrevistas por voz que permiten construir productos con las personas que los usarán."},
+    "work.p6.tag":{en:"Brand Film", es:"Video de Marca"},
+    "work.p6.desc":{en:"Brand film for an AI agent platform — from logo reveal to agents at work.", es:"Video de marca para una plataforma de agentes de IA — desde el reveal del logo hasta los agentes en acción."},
+    "work.p7.tag":{en:"Motion Graphics", es:"Motion Graphics"},
+    "work.p7.desc":{en:"Product video for a sleep-support gummy, cut for paid social.", es:"Video de producto para una gomita para dormir, editado para paid social."},
+    "work.p8.tag":{en:"Motion Graphics", es:"Motion Graphics"},
+    "work.p8.desc":{en:"Product video for a creatine gummy that skips the powder-and-shaker routine.", es:"Video de producto para una gomita de creatina que evita la rutina del polvo y el shaker."},
+    "work.p9.tag":{en:"Lottie Animation", es:"Animación Lottie"},
+    "work.p9.desc":{en:"Web Lottie animations for a sales AI platform — lead cards, agent states, live calls.", es:"Animaciones Lottie web para una plataforma de IA de ventas — tarjetas de leads, estados del agente, llamadas en vivo."},
+    "work.p10.tag":{en:"Lottie Animation", es:"Animación Lottie"},
+    "work.p10.desc":{en:"Web Lottie animations for an interactive product-demo platform's homepage.", es:"Animaciones Lottie web para el homepage de una plataforma de demos de producto interactivas."},
+
+    "cap.eyebrow":{en:"What We Do", es:"Qué Hacemos"},
+    "cap.title":{en:"Four crafts. One obsession: motion.", es:"Cuatro oficios. Una obsesión: el movimiento."},
+    "cap.sub":{en:"The same team storyboards, animates, and ships — nothing gets lost in a handoff.", es:"El mismo equipo hace el storyboard, anima y entrega — nada se pierde en el camino."},
+    "cap.c1.title":{en:"Motion Graphics &amp; Video", es:"Motion Graphics y Video"},
+    "cap.c1.desc":{en:"Explainers, launch films, and edits built to survive a scroll-happy feed.", es:"Explicativos, videos de lanzamiento y ediciones hechas para sobrevivir a un feed de scroll infinito."},
+    "cap.c2.title":{en:"Lottie &amp; Microinteractions", es:"Lottie y Microinteracciones"},
+    "cap.c2.desc":{en:"Lightweight web animation that makes an interface feel alive — without wrecking load times.", es:"Animación web ligera que hace que una interfaz se sienta viva — sin arruinar los tiempos de carga."},
+    "cap.c3.title":{en:"2D &amp; 3D Animation", es:"Animación 2D y 3D"},
+    "cap.c3.desc":{en:"Character animation and 3D loops that give a brand a way of moving, not just a look.", es:"Animación de personajes y loops en 3D que le dan a una marca una forma de moverse, no solo una imagen."},
+    "cap.c4.title":{en:"Illustration", es:"Ilustración"},
+    "cap.c4.desc":{en:"Style frames and illustration systems built to animate — not just sit flat on a page.", es:"Style frames y sistemas de ilustración hechos para animarse — no solo para quedarse planos en una página."},
+
+    "tools.eyebrow":{en:"Tools of the Trade", es:"Herramientas de Trabajo"},
+    "tools.title":{en:"Real software. Real craft. AI where it earns its place.", es:"Software real. Oficio real. IA donde se lo gana."},
+    "tools.sub":{en:"After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.", es:"After Effects y Cinema 4D hacen el trabajo pesado. La IA acelera cortes preliminares e iteración — pero no toma la decisión final."},
+    "tools.ai":{en:"AI-friendly ✦", es:"AI-friendly ✦"},
+
+    "process.eyebrow":{en:"How We Work", es:"Cómo Trabajamos"},
+    "process.title":{en:"Five steps. No mystery.", es:"Cinco pasos. Sin misterio."},
+    "process.s1.title":{en:"Listen", es:"Escuchar"},
+    "process.s1.desc":{en:"We start by listening — your goals, your deadline, and what success looks like for this project.", es:"Empezamos escuchando — tus metas, tu fecha límite, y cómo se ve el éxito para este proyecto."},
+    "process.s2.title":{en:"Understand &amp; Script", es:"Entender y Guionizar"},
+    "process.s2.desc":{en:"We dig into your business, ask the right questions, and structure a script or narrative together with you.", es:"Nos metemos en tu negocio, hacemos las preguntas correctas, y estructuramos juntos un guion o narrativa."},
+    "process.s3.title":{en:"Storyboard", es:"Storyboard"},
+    "process.s3.desc":{en:"A visual storyboard in Figma shows exactly how it'll look — you adjust it before a single frame gets animated.", es:"Un storyboard visual en Figma muestra exactamente cómo se verá — lo ajustas antes de animar un solo frame."},
+    "process.s4.title":{en:"Animate", es:"Animar"},
+    "process.s4.desc":{en:"Once the storyboard is approved, we animate — 2D, 3D, or Lottie, whatever the story needs.", es:"Una vez aprobado el storyboard, animamos — 2D, 3D o Lottie, lo que la historia necesite."},
+    "process.s5.title":{en:"Launch", es:"Lanzar"},
+    "process.s5.desc":{en:"Delivered optimized for wherever it's going — social media, your site, or any output you need.", es:"Entregado optimizado para donde vaya a vivir — redes sociales, tu sitio, o el output que necesites."},
+
+    "stats.s1":{en:"Years in business", es:"Años de trayectoria"},
+    "stats.s2":{en:"Projects shipped", es:"Proyectos lanzados"},
+    "stats.industriesLabel":{en:"Industries we've worked in", es:"Industrias con las que hemos trabajado"},
+    "stats.ind1":{en:"Healthcare", es:"Salud"},
+    "stats.ind2":{en:"AI &amp; Tech", es:"IA y Tecnología"},
+    "stats.ind3":{en:"Y Combinator Startups", es:"Startups de Y Combinator"},
+    "stats.ind4":{en:"Automotive — Toyota", es:"Automotriz — Toyota"},
+    "stats.ind5":{en:"United States", es:"Estados Unidos"},
+
+    "cta.title":{en:"Have a project that needs a form?", es:"¿Tienes un proyecto que necesita forma?"},
+    "cta.sub":{en:"Tell us what you're building. We'll tell you if we're the right studio for it — usually within 48 hours.", es:"Cuéntanos qué estás construyendo. Te diremos si somos el estudio indicado — normalmente en menos de 48 horas."},
+    "cta.button":{en:"Let's make it move →", es:"Hagamos que se mueva →"},
+
+    "footer.tag":{en:"We animate the parts of your brand worth remembering.", es:"Animamos las partes de tu marca que vale la pena recordar."},
+    "footer.copy":{en:"© 2026 Made Moving Studio. All rights reserved.", es:"© 2026 Made Moving Studio. Todos los derechos reservados."}
+  };
+
+  const heroTitle = {
+    en:'Make it <span class="text-grad">move</span>.<br>Make it <span class="text-grad">memorable</span>.',
+    es:'Haz que se <span class="text-grad">mueva</span>.<br>Haz que se <span class="text-grad">recuerde</span>.'
+  };
+
+  const projects = {
+    "cosine":{
+      title:"Cosine",
+      tag:{en:"Motion Graphics", es:"Motion Graphics"},
+      video:"assets/full/cosine.mp4"
+    },
+    "osta":{
+      title:"ÖSTA",
+      tag:{en:"Kinetic Typography", es:"Tipografía Cinética"},
+      video:"assets/full/osta.mp4"
+    },
+    "polyperception":{
+      title:"PolyPerception",
+      tag:{en:"Brand Reveal &amp; Motion", es:"Brand Reveal y Motion"},
+      video:"assets/full/polyperception.mp4"
+    },
+    "social-arena":{
+      title:"Social Arena",
+      tag:{en:"2D Illustration &amp; Motion", es:"Ilustración 2D y Motion"},
+      video:"assets/full/social-arena.mp4"
+    },
+    "voicepanel":{
+      title:"Voicepanel",
+      tag:{en:"Motion Graphics", es:"Motion Graphics"},
+      video:"assets/full/voicepanel.mp4"
+    },
+    "januslabs":{
+      title:"JanusLabs",
+      tag:{en:"Brand Film", es:"Video de Marca"},
+      video:"assets/full/januslabs.mp4"
+    },
+    "amp-sleep":{
+      title:"AMP UP — Sleep Mode",
+      tag:{en:"Motion Graphics", es:"Motion Graphics"},
+      video:"assets/full/amp-sleep.mp4"
+    },
+    "amp-creatine":{
+      title:"AMP UP — Creatine",
+      tag:{en:"Motion Graphics", es:"Motion Graphics"},
+      video:"assets/full/amp-creatine.mp4"
+    },
+    "levers":{
+      title:"Levers",
+      tag:{en:"Lottie Animation", es:"Animación Lottie"},
+      video:"assets/full/levers.mp4"
+    },
+    "supademo":{
+      title:"Supademo",
+      tag:{en:"Lottie Animation", es:"Animación Lottie"},
+      video:"assets/full/supademo.mp4"
+    }
+  };
+
+  let currentLang = 'en';
+
+  function applyLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      if(dict[key]) el.innerHTML = dict[key][lang];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+      const key = el.getAttribute('data-i18n-html');
+      if(key === 'hero.title') el.innerHTML = heroTitle[lang];
+    });
+    document.querySelectorAll('.lang-toggle').forEach(t=>{
+      t.setAttribute('data-lang', lang);
+      t.querySelectorAll('button').forEach(b=>{
+        b.classList.toggle('active', b.getAttribute('data-set-lang') === lang);
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn=>{
+    btn.addEventListener('click', ()=> applyLang(btn.getAttribute('data-set-lang')));
+  });
+
+  // ---------- hero visual parallax (desktop only) ----------
+  const heroVisual = document.getElementById('heroVisual');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(heroVisual && !reduceMotion && window.matchMedia('(hover: hover)').matches && window.matchMedia('(min-width: 992px)').matches){
+    let targetX = 0, targetY = 0, curX = 0, curY = 0;
+    const heroEl = document.querySelector('.hero');
+    heroEl.addEventListener('mousemove', (e)=>{
+      const r = heroEl.getBoundingClientRect();
+      const relX = (e.clientX - r.left) / r.width - 0.5;
+      const relY = (e.clientY - r.top) / r.height - 0.5;
+      targetX = relX * 26;
+      targetY = relY * 26;
+    });
+    heroEl.addEventListener('mouseleave', ()=>{ targetX = 0; targetY = 0; });
+    (function loop(){
+      curX += (targetX - curX) * 0.06;
+      curY += (targetY - curY) * 0.06;
+      heroVisual.style.transform = `translate3d(${curX}px, calc(-50% + ${curY}px), 0)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // ---------- nav scroll state ----------
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, {passive:true});
+
+  // ---------- mobile menu ----------
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', ()=>{
+    const open = mobileMenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  // ---------- scroll reveal ----------
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // ---------- work card loop videos: play only near viewport ----------
+  const cardVideos = document.querySelectorAll('.work-thumb');
+  const videoObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      const v = entry.target;
+      if(entry.isIntersecting){
+        if(!v.dataset.loaded){
+          const src = v.querySelector('source').getAttribute('src');
+          v.src = src;
+          v.load();
+          v.dataset.loaded = "1";
+        }
+        v.play().catch(()=>{});
+      } else {
+        v.pause();
+      }
+    });
+  }, {threshold:.2});
+  cardVideos.forEach(v=>videoObserver.observe(v));
+
+  // ---------- project video modal ----------
+  const vmodal = document.getElementById('vmodal');
+  const vmodalVideo = document.getElementById('vmodalVideo');
+  const vmodalTitle = document.getElementById('vmodalTitle');
+  const vmodalTag = document.getElementById('vmodalTag');
+  const vmodalClose = document.getElementById('vmodalClose');
+
+  function openModal(key){
+    const p = projects[key];
+    if(!p) return;
+    vmodalVideo.src = p.video;
+    vmodalTitle.textContent = p.title;
+    vmodalTag.innerHTML = p.tag[currentLang];
+    vmodal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    vmodalVideo.play().catch(()=>{});
+  }
+  function closeModal(){
+    vmodal.classList.remove('open');
+    vmodalVideo.pause();
+    vmodalVideo.removeAttribute('src');
+    vmodalVideo.load();
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.work-card').forEach(card=>{
+    card.addEventListener('click', ()=> openModal(card.getAttribute('data-project')));
+  });
+  vmodalClose.addEventListener('click', closeModal);
+  vmodal.addEventListener('click', (e)=>{ if(e.target === vmodal) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+})();
+</script>
+</body>
+</html>
