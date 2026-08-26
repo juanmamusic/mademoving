@@ -47,7 +47,7 @@
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
   body{
     background:var(--bg);
     color:var(--ink);
@@ -211,7 +211,7 @@
   @keyframes scrollline{0%{opacity:0; transform:scaleY(0); transform-origin:top;} 40%{opacity:1; transform:scaleY(1); transform-origin:top;} 100%{opacity:0; transform:scaleY(1); transform-origin:bottom;}}
 
   /* ---------- proof marquee ---------- */
-  .proof{padding:3.4rem 0; border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border); position:relative; z-index:2; background:var(--bg);}
+  .proof{padding:3.4rem 0; border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border); position:relative; z-index:2; background:var(--bg); overflow:hidden;}
   .marquee-track{display:flex; gap:4.5rem; white-space:nowrap; animation:marquee 26s linear infinite; width:max-content;}
   .marquee-track span{
     font-family:'Grift',sans-serif; font-weight:600; font-size:1.15rem; color:var(--ink-faint); letter-spacing:.01em;
@@ -222,8 +222,13 @@
   section{position:relative; z-index:2;}
   .section-pad{padding:7rem 0;}
   .section-head{margin-bottom:3.5rem; max-width:38rem;}
-  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem); font-weight:600;}
-  .section-head p{color:var(--ink-dim); margin-top:1rem; font-size:1.05rem;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.8rem); font-weight:600; margin-top:.8rem;}
+  .section-head p{color:var(--ink-dim); font-size:1.05rem; margin-top:1rem;}
+  @media (min-width:992px){
+    .section-head{max-width:min(88vw, 72rem);}
+    .section-head h2{white-space:nowrap;}
+    .section-head p{white-space:nowrap;}
+  }
 
   /* ---------- work grid ---------- */
   .work-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:1.1rem;}
@@ -466,9 +471,9 @@
 <section id="work" class="section-pad">
   <div class="container-xl">
     <div class="section-head reveal">
-      <span class="mono" style="color:var(--coral);" data-i18n="work.eyebrow">Selected Work</span>
-      <h2 style="margin-top:.8rem;" data-i18n="work.title">A handful of things we're proud of.</h2>
-      <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the launch film.</p>
+      <span class="mono" style="color:var(--coral);" data-i18n="work.eyebrow">Work</span>
+      <h2 data-i18n-html="work.title">Shake, shake shake....with <span class="text-grad">purpose</span></h2>
+      <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the video.</p>
     </div>
 
     <div class="work-grid">
@@ -612,7 +617,8 @@
   <div class="container-xl section-pad" style="padding-top:0; padding-bottom:0;">
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="process.eyebrow">How We Work</span>
-      <h2 style="margin-top:.8rem;" data-i18n="process.title">Five steps. No mystery.</h2>
+      <h2 data-i18n-html="process.title">5 steps to <span class="text-grad">move</span> right</h2>
+      <p data-i18n="process.sub">Like cha cha cha, salsa and vals, the steps make the difference for the best experience.</p>
     </div>
   </div>
   <div class="container-xl" style="padding-bottom:4.5rem;">
@@ -651,7 +657,7 @@
   <div class="container-xl">
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="cap.eyebrow">What We Do</span>
-      <h2 style="margin-top:.8rem;" data-i18n="cap.title">Four crafts. One obsession: motion.</h2>
+      <h2 data-i18n-html="cap.title">4 flavors, pick your <span class="text-grad">favorite</span></h2>
       <p data-i18n="cap.sub">The same team storyboards, animates, and ships — nothing gets lost in a handoff.</p>
     </div>
 
@@ -693,9 +699,8 @@
   <div class="container-xl">
     <div class="row align-items-center g-4">
       <div class="col-lg-5 reveal">
-        <span class="mono" style="color:var(--coral);" data-i18n="tools.eyebrow">Tools of the Trade</span>
-        <h2 style="margin-top:.8rem; font-size:clamp(1.6rem,2.6vw,2.1rem); font-weight:600;" data-i18n="tools.title">Real software. Real craft. AI where it earns its place.</h2>
-        <p style="color:var(--ink-dim); margin-top:1rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.</p>
+        <span class="mono" style="color:var(--coral);" data-i18n="tools.eyebrow">Tools</span>
+        <p style="color:var(--ink-dim); margin-top:.8rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.</p>
       </div>
       <div class="col-lg-7 reveal">
         <div class="tools-grid">
@@ -718,6 +723,18 @@
           <div class="tool-pill">
             <span class="tool-icon" style="background:linear-gradient(135deg,#011A3C,#1E8FD9);">C4</span>
             Cinema 4D
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#DA7756,#A8471F);">C</span>
+            Claude
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#D97706,#F59E0B);">Mg</span>
+            Magnify
+          </div>
+          <div class="tool-pill">
+            <span class="tool-icon" style="background:linear-gradient(135deg,#FF5FA2,#8C52FF);">Fy</span>
+            Adobe Firefly
           </div>
           <div class="tool-pill ai" data-i18n="tools.ai">AI-friendly ✦</div>
         </div>
@@ -761,7 +778,7 @@
 <section class="section-pad" id="contact" style="padding-top:0;">
   <div class="container-xl">
     <div class="cta-card reveal">
-      <h2 data-i18n="cta.title">Have a project that needs a form?</h2>
+      <h2 data-i18n-html="cta.title">Let's work together on the ideas that <span class="text-grad">move</span> your business</h2>
       <p data-i18n="cta.sub">Tell us what you're building. We'll tell you if we're the right studio for it — usually within 48 hours.</p>
       <div class="cta-actions">
         <a href="mailto:juanmanuelmonroy@gmail.com" class="btn-glow" data-i18n="cta.button">Let's make it move →</a>
@@ -784,7 +801,7 @@
     <div class="footer-top">
       <div>
         <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100.176 49.5013C149.72 49.501 194.683 -4.31116 199.679 0.277643C204.675 4.86636 149.719 49.5016 149.719 99.5599C149.719 149.618 195.932 187.413 190.936 191.751C185.939 196.088 149.719 150.036 99.3433 150.035C50.2169 150.035 4.68523 204.68 0.256377 199.677C-4.17126 194.672 50.2163 149.618 50.2163 99.5599C50.2162 49.5024 5.25709 13.2086 9.41556 9.03839C13.5756 4.86909 50.6328 49.5013 100.176 49.5013ZM68.1958 68.2122C67.9614 68.1673 67.6398 68.1725 67.3911 68.4183C67.1954 68.6119 67.2151 68.8586 67.2271 68.9456C67.2425 69.0574 67.2819 69.167 67.3199 69.2581C67.3983 69.4463 67.5266 69.68 67.6831 69.9427C67.9996 70.4737 68.4843 71.2096 69.0718 72.1028C70.2528 73.8986 71.8803 76.3806 73.5269 79.3177C76.8279 85.206 80.1684 92.8586 80.1685 100.392C80.1685 107.921 76.7517 115.411 73.4097 121.222C71.7412 124.123 70.1051 126.583 68.9331 128.418C68.3515 129.329 67.8756 130.1 67.5757 130.687C67.4271 130.978 67.3081 131.25 67.2456 131.486C67.1937 131.682 67.1308 132.03 67.3443 132.313C67.5756 132.619 67.9265 132.619 68.145 132.576C68.3656 132.533 68.6046 132.423 68.8394 132.295C69.318 132.034 69.9524 131.597 70.7105 131.063C72.2445 129.982 74.3779 128.438 77.0825 126.854C82.4899 123.687 90.1586 120.374 99.7339 120.374C109.313 120.374 117.063 123.609 122.509 126.736C125.232 128.299 127.376 129.833 128.888 130.924C129.637 131.465 130.251 131.911 130.696 132.189C130.913 132.325 131.126 132.443 131.312 132.506C131.403 132.537 131.531 132.57 131.67 132.559C131.831 132.546 132.017 132.472 132.139 132.29C132.251 132.124 132.256 131.948 132.242 131.83C132.227 131.712 132.189 131.601 132.149 131.509C132.068 131.323 131.936 131.11 131.783 130.883C131.472 130.425 130.996 129.807 130.426 129.059C129.278 127.55 127.696 125.442 126.095 122.772C122.893 117.431 119.623 109.854 119.623 100.392C119.623 86.7221 126.784 76.9936 130.317 72.2415C130.705 71.72 130.969 71.2514 131.096 70.8558C131.209 70.504 131.275 69.9957 130.9 69.6644C130.719 69.5049 130.498 69.4506 130.3 69.4466C130.105 69.4427 129.9 69.4859 129.7 69.554C129.299 69.6904 128.825 69.9578 128.301 70.3431C123.509 73.8685 113.516 80.7288 99.7339 80.7288C90.1625 80.7287 82.5779 77.3405 77.2115 74.095C74.526 72.4709 72.4034 70.8878 70.8511 69.7747C70.0841 69.2247 69.4342 68.7734 68.9302 68.5023C68.681 68.3682 68.4297 68.2571 68.1958 68.2122Z" fill="#18141F"/></svg></span>Made Moving</a>
-        <p style="color:var(--ink-faint); font-size:.85rem; margin-top:1rem; max-width:24ch;" data-i18n="footer.tag">We animate the parts of your brand worth remembering.</p>
+        <p style="color:var(--ink-faint); font-size:.85rem; margin-top:1rem;" data-i18n="footer.tag">We animate the parts of your brand worth remembering.</p>
       </div>
       <div class="footer-links">
         <a href="#work" data-i18n="nav.work">Work</a>
@@ -840,9 +857,9 @@
 
     "proof.label":{en:"Recently launched", es:"Lanzado recientemente"},
 
-    "work.eyebrow":{en:"Selected Work", es:"Trabajo Seleccionado"},
+    "work.eyebrow":{en:"Work", es:"Trabajo"},
     "work.title":{en:"A handful of things we're proud of.", es:"Algunas cosas de las que estamos orgullosos."},
-    "work.sub":{en:"Every project below shipped and launched — click a card to watch the launch film.", es:"Cada proyecto de abajo se lanzó — haz clic en una tarjeta para ver el video de lanzamiento."},
+    "work.sub":{en:"Every project below shipped and launched — click a card to watch the video.", es:"Cada proyecto de abajo se lanzó — haz clic en una tarjeta para ver el video."},
     "work.view":{en:"Watch it in motion ↗", es:"Ver en movimiento ↗"},
 
     "work.p1.tag":{en:"Motion Graphics", es:"Motion Graphics"},
@@ -878,12 +895,12 @@
     "cap.c4.title":{en:"Illustration", es:"Ilustración"},
     "cap.c4.desc":{en:"Style frames and illustration systems built to animate — not just sit flat on a page.", es:"Style frames y sistemas de ilustración hechos para animarse — no solo para quedarse planos en una página."},
 
-    "tools.eyebrow":{en:"Tools of the Trade", es:"Herramientas de Trabajo"},
-    "tools.title":{en:"Real software. Real craft. AI where it earns its place.", es:"Software real. Oficio real. IA donde se lo gana."},
+    "tools.eyebrow":{en:"Tools", es:"Herramientas"},
     "tools.sub":{en:"After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.", es:"After Effects y Cinema 4D hacen el trabajo pesado. La IA acelera cortes preliminares e iteración — pero no toma la decisión final."},
     "tools.ai":{en:"AI-friendly ✦", es:"AI-friendly ✦"},
 
     "process.eyebrow":{en:"How We Work", es:"Cómo Trabajamos"},
+    "process.sub":{en:"Like cha cha cha, salsa and vals, the steps make the difference for the best experience.", es:"Como el cha cha chá, la salsa y el vals, los pasos marcan la diferencia para la mejor experiencia."},
     "process.title":{en:"Five steps. No mystery.", es:"Cinco pasos. Sin misterio."},
     "process.s1.title":{en:"Listen", es:"Escuchar"},
     "process.s1.desc":{en:"We start by listening — your goals, your deadline, and what success looks like for this project.", es:"Empezamos escuchando — tus metas, tu fecha límite, y cómo se ve el éxito para este proyecto."},
@@ -915,9 +932,27 @@
     "footer.copy":{en:"© 2026 Made Moving Studio. All rights reserved.", es:"© 2026 Made Moving Studio. Todos los derechos reservados."}
   };
 
-  const heroTitle = {
-    en:'Make it <span class="text-grad">move</span>.<br>Make it <span class="text-grad">memorable</span>.',
-    es:'Haz que se <span class="text-grad">mueva</span>.<br>Haz que se <span class="text-grad">recuerde</span>.'
+  const htmlDict = {
+    "hero.title":{
+      en:'Make it <span class="text-grad">move</span>.<br>Make it <span class="text-grad">memorable</span>.',
+      es:'Haz que se <span class="text-grad">mueva</span>.<br>Haz que se <span class="text-grad">recuerde</span>.'
+    },
+    "work.title":{
+      en:'Shake, shake shake....with <span class="text-grad">purpose</span>',
+      es:'Sacúdelo, sacúdelo....con <span class="text-grad">propósito</span>'
+    },
+    "process.title":{
+      en:'5 steps to <span class="text-grad">move</span> right',
+      es:'5 pasos para <span class="text-grad">moverte</span> bien'
+    },
+    "cap.title":{
+      en:'4 flavors, pick your <span class="text-grad">favorite</span>',
+      es:'4 sabores, elige tu <span class="text-grad">favorito</span>'
+    },
+    "cta.title":{
+      en:'Let\'s work together on the ideas that <span class="text-grad">move</span> your business',
+      es:'Trabajemos juntos en las ideas que <span class="text-grad">mueven</span> tu negocio'
+    }
   };
 
   const projects = {
@@ -984,7 +1019,7 @@
     });
     document.querySelectorAll('[data-i18n-html]').forEach(el=>{
       const key = el.getAttribute('data-i18n-html');
-      if(key === 'hero.title') el.innerHTML = heroTitle[lang];
+      if(htmlDict[key]) el.innerHTML = htmlDict[key][lang];
     });
     document.querySelectorAll('.lang-toggle').forEach(t=>{
       t.setAttribute('data-lang', lang);
