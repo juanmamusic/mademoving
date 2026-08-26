@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Made Moving — Motion &amp; Animation Studio</title>
+<title>Made Moving: Motion &amp; Animation Studio</title>
 <meta name="description" content="Made Moving is a motion studio crafting motion graphics, Lottie animations, 2D/3D, and video for brands that want to be remembered.">
 
 <!-- Bootstrap 5 -->
@@ -47,7 +47,7 @@
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
   body{
     background:var(--bg);
     color:var(--ink);
@@ -84,7 +84,7 @@
   }
   a{color:inherit; text-decoration:none;}
 
-  .container-xl{max-width:1320px;}
+  .container-xl{max-width:1320px; margin-left:auto; margin-right:auto; padding-left:1.5rem; padding-right:1.5rem;}
 
   /* ---------- grain overlay ---------- */
   .grain{
@@ -211,7 +211,7 @@
   @keyframes scrollline{0%{opacity:0; transform:scaleY(0); transform-origin:top;} 40%{opacity:1; transform:scaleY(1); transform-origin:top;} 100%{opacity:0; transform:scaleY(1); transform-origin:bottom;}}
 
   /* ---------- proof marquee ---------- */
-  .proof{padding:3.4rem 0; border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border); position:relative; z-index:2; background:var(--bg);}
+  .proof{padding:3.4rem 0; border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border); position:relative; z-index:2; background:var(--bg); overflow:hidden;}
   .marquee-track{display:flex; gap:4.5rem; white-space:nowrap; animation:marquee 26s linear infinite; width:max-content;}
   .marquee-track span{
     font-family:'Grift',sans-serif; font-weight:600; font-size:1.15rem; color:var(--ink-faint); letter-spacing:.01em;
@@ -220,7 +220,7 @@
 
   /* ---------- section shell ---------- */
   section{position:relative; z-index:2;}
-  .section-pad{padding:7rem 0;}
+  .section-pad{padding-top:7rem; padding-bottom:7rem;}
   .section-head{margin-bottom:3.5rem; max-width:38rem;}
   .section-head h2{font-size:clamp(1.9rem,3.4vw,2.8rem); font-weight:600; margin-top:.8rem;}
   .section-head p{color:var(--ink-dim); font-size:1.05rem; margin-top:1rem;}
@@ -473,7 +473,7 @@
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="work.eyebrow">Work</span>
       <h2 data-i18n-html="work.title">Shake, shake shake....with <span class="text-grad">purpose</span></h2>
-      <p data-i18n="work.sub">Every project below shipped and launched — click a card to watch the video.</p>
+      <p data-i18n="work.sub">Every project below shipped and launched. Click a card to watch the video.</p>
     </div>
 
     <div class="work-grid">
@@ -499,7 +499,7 @@
         <div class="work-body">
           <span class="work-tag" data-i18n="work.p2.tag">Kinetic Typography</span>
           <h3 class="work-title">ÖSTA</h3>
-          <p class="work-desc" data-i18n="work.p2.desc">Launch film for a marketplace that kills padded invoices — real bids, no neighborhood markups.</p>
+          <p class="work-desc" data-i18n="work.p2.desc">Launch film for a marketplace that kills padded invoices with real bids and no neighborhood markups.</p>
           <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
         </div>
       </div>
@@ -538,7 +538,7 @@
         <div class="work-body">
           <span class="work-tag" data-i18n="work.p6.tag">Brand Film</span>
           <h3 class="work-title">JanusLabs</h3>
-          <p class="work-desc" data-i18n="work.p6.desc">Brand film for an AI agent platform — from logo reveal to agents at work.</p>
+          <p class="work-desc" data-i18n="work.p6.desc">Brand film for an AI agent platform, from logo reveal to agents at work.</p>
           <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
@@ -563,7 +563,7 @@
         <div class="work-thumb-overlay"></div>
         <div class="work-body">
           <span class="work-tag" data-i18n="work.p7.tag">Motion Graphics</span>
-          <h3 class="work-title">AMP UP — Sleep Mode</h3>
+          <h3 class="work-title">AMP UP: Sleep Mode</h3>
           <p class="work-desc" data-i18n="work.p7.desc">Product video for a sleep-support gummy, cut for paid social.</p>
           <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
@@ -576,7 +576,7 @@
         <div class="work-thumb-overlay"></div>
         <div class="work-body">
           <span class="work-tag" data-i18n="work.p8.tag">Motion Graphics</span>
-          <h3 class="work-title">AMP UP — Creatine</h3>
+          <h3 class="work-title">AMP UP: Creatine</h3>
           <p class="work-desc" data-i18n="work.p8.desc">Product video for a creatine gummy that skips the powder-and-shaker routine.</p>
           <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
@@ -590,7 +590,7 @@
         <div class="work-body">
           <span class="work-tag" data-i18n="work.p9.tag">Lottie Animation</span>
           <h3 class="work-title">Levers</h3>
-          <p class="work-desc" data-i18n="work.p9.desc">Web Lottie animations for a sales AI platform — lead cards, agent states, live calls.</p>
+          <p class="work-desc" data-i18n="work.p9.desc">Web Lottie animations for a sales AI platform: lead cards, agent states, live calls.</p>
           <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
@@ -626,7 +626,7 @@
       <div class="process-item">
         <span class="process-num">01</span>
         <h3 data-i18n="process.s1.title">Listen</h3>
-        <p data-i18n="process.s1.desc">We start by listening — your goals, your deadline, and what success looks like for this project.</p>
+        <p data-i18n="process.s1.desc">We start by listening: your goals, your deadline, and what success looks like for this project.</p>
       </div>
       <div class="process-item">
         <span class="process-num">02</span>
@@ -636,17 +636,17 @@
       <div class="process-item">
         <span class="process-num">03</span>
         <h3 data-i18n="process.s3.title">Storyboard</h3>
-        <p data-i18n="process.s3.desc">A visual storyboard in Figma shows exactly how it'll look — you adjust it before a single frame gets animated.</p>
+        <p data-i18n="process.s3.desc">A visual storyboard in Figma shows exactly how it'll look, so you can adjust it before a single frame gets animated.</p>
       </div>
       <div class="process-item">
         <span class="process-num">04</span>
         <h3 data-i18n="process.s4.title">Animate</h3>
-        <p data-i18n="process.s4.desc">Once the storyboard is approved, we animate — 2D, 3D, or Lottie, whatever the story needs.</p>
+        <p data-i18n="process.s4.desc">Once the storyboard is approved, we animate: 2D, 3D, or Lottie, whatever the story needs.</p>
       </div>
       <div class="process-item">
         <span class="process-num">05</span>
         <h3 data-i18n="process.s5.title">Launch</h3>
-        <p data-i18n="process.s5.desc">Delivered optimized for wherever it's going — social media, your site, or any output you need.</p>
+        <p data-i18n="process.s5.desc">Delivered optimized for wherever it's going: social media, your site, or any output you need.</p>
       </div>
     </div>
   </div>
@@ -658,7 +658,7 @@
     <div class="section-head reveal">
       <span class="mono" style="color:var(--coral);" data-i18n="cap.eyebrow">What We Do</span>
       <h2 data-i18n-html="cap.title">4 flavors, pick your <span class="text-grad">favorite</span></h2>
-      <p data-i18n="cap.sub">The same team storyboards, animates, and ships — nothing gets lost in a handoff.</p>
+      <p data-i18n="cap.sub">The same team storyboards, animates, and ships, so nothing gets lost in a handoff.</p>
     </div>
 
     <div class="row g-3">
@@ -673,7 +673,7 @@
         <div class="cap-card">
           <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 18c4-10 12-10 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="18" r="1.6" fill="#fff"/><circle cx="20" cy="18" r="1.6" fill="#fff"/></svg></div>
           <h3 data-i18n="cap.c2.title">Lottie &amp; Microinteractions</h3>
-          <p data-i18n="cap.c2.desc">Lightweight web animation that makes an interface feel alive — without wrecking load times.</p>
+          <p data-i18n="cap.c2.desc">Lightweight web animation that makes an interface feel alive, without wrecking load times.</p>
         </div>
       </div>
       <div class="col-lg-3 col-sm-6 reveal">
@@ -687,7 +687,7 @@
         <div class="cap-card">
           <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3 data-i18n="cap.c4.title">Illustration</h3>
-          <p data-i18n="cap.c4.desc">Style frames and illustration systems built to animate — not just sit flat on a page.</p>
+          <p data-i18n="cap.c4.desc">Style frames and illustration systems built to animate, not just sit flat on a page.</p>
         </div>
       </div>
     </div>
@@ -700,7 +700,7 @@
     <div class="row align-items-center g-4">
       <div class="col-lg-5 reveal">
         <span class="mono" style="color:var(--coral);" data-i18n="tools.eyebrow">Tools</span>
-        <p style="color:var(--ink-dim); margin-top:.8rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.</p>
+        <p style="color:var(--ink-dim); margin-top:.8rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration, but it doesn't make the final call.</p>
       </div>
       <div class="col-lg-7 reveal">
         <div class="tools-grid">
@@ -767,7 +767,7 @@
         <span class="industry-pill" data-i18n="stats.ind1">Healthcare</span>
         <span class="industry-pill" data-i18n="stats.ind2">AI &amp; Tech</span>
         <span class="industry-pill" data-i18n="stats.ind3">Y Combinator Startups</span>
-        <span class="industry-pill" data-i18n="stats.ind4">Automotive — Toyota</span>
+        <span class="industry-pill" data-i18n="stats.ind4">Automotive (Toyota)</span>
         <span class="industry-pill" data-i18n="stats.ind5">United States</span>
       </div>
     </div>
@@ -779,7 +779,7 @@
   <div class="container-xl">
     <div class="cta-card reveal">
       <h2 data-i18n-html="cta.title">Let's work together on the ideas that <span class="text-grad">move</span> your business</h2>
-      <p data-i18n="cta.sub">Tell us what you're building. We'll tell you if we're the right studio for it — usually within 48 hours.</p>
+      <p data-i18n="cta.sub">Tell us what you're building. We'll tell you if we're the right studio for it, usually within 48 hours.</p>
       <div class="cta-actions">
         <a href="mailto:juanmanuelmonroy@gmail.com" class="btn-glow" data-i18n="cta.button">Let's make it move →</a>
         <a href="https://wa.me/50242181019" target="_blank" rel="noopener" class="contact-pill contact-whatsapp">
@@ -801,7 +801,7 @@
     <div class="footer-top">
       <div>
         <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100.176 49.5013C149.72 49.501 194.683 -4.31116 199.679 0.277643C204.675 4.86636 149.719 49.5016 149.719 99.5599C149.719 149.618 195.932 187.413 190.936 191.751C185.939 196.088 149.719 150.036 99.3433 150.035C50.2169 150.035 4.68523 204.68 0.256377 199.677C-4.17126 194.672 50.2163 149.618 50.2163 99.5599C50.2162 49.5024 5.25709 13.2086 9.41556 9.03839C13.5756 4.86909 50.6328 49.5013 100.176 49.5013ZM68.1958 68.2122C67.9614 68.1673 67.6398 68.1725 67.3911 68.4183C67.1954 68.6119 67.2151 68.8586 67.2271 68.9456C67.2425 69.0574 67.2819 69.167 67.3199 69.2581C67.3983 69.4463 67.5266 69.68 67.6831 69.9427C67.9996 70.4737 68.4843 71.2096 69.0718 72.1028C70.2528 73.8986 71.8803 76.3806 73.5269 79.3177C76.8279 85.206 80.1684 92.8586 80.1685 100.392C80.1685 107.921 76.7517 115.411 73.4097 121.222C71.7412 124.123 70.1051 126.583 68.9331 128.418C68.3515 129.329 67.8756 130.1 67.5757 130.687C67.4271 130.978 67.3081 131.25 67.2456 131.486C67.1937 131.682 67.1308 132.03 67.3443 132.313C67.5756 132.619 67.9265 132.619 68.145 132.576C68.3656 132.533 68.6046 132.423 68.8394 132.295C69.318 132.034 69.9524 131.597 70.7105 131.063C72.2445 129.982 74.3779 128.438 77.0825 126.854C82.4899 123.687 90.1586 120.374 99.7339 120.374C109.313 120.374 117.063 123.609 122.509 126.736C125.232 128.299 127.376 129.833 128.888 130.924C129.637 131.465 130.251 131.911 130.696 132.189C130.913 132.325 131.126 132.443 131.312 132.506C131.403 132.537 131.531 132.57 131.67 132.559C131.831 132.546 132.017 132.472 132.139 132.29C132.251 132.124 132.256 131.948 132.242 131.83C132.227 131.712 132.189 131.601 132.149 131.509C132.068 131.323 131.936 131.11 131.783 130.883C131.472 130.425 130.996 129.807 130.426 129.059C129.278 127.55 127.696 125.442 126.095 122.772C122.893 117.431 119.623 109.854 119.623 100.392C119.623 86.7221 126.784 76.9936 130.317 72.2415C130.705 71.72 130.969 71.2514 131.096 70.8558C131.209 70.504 131.275 69.9957 130.9 69.6644C130.719 69.5049 130.498 69.4506 130.3 69.4466C130.105 69.4427 129.9 69.4859 129.7 69.554C129.299 69.6904 128.825 69.9578 128.301 70.3431C123.509 73.8685 113.516 80.7288 99.7339 80.7288C90.1625 80.7287 82.5779 77.3405 77.2115 74.095C74.526 72.4709 72.4034 70.8878 70.8511 69.7747C70.0841 69.2247 69.4342 68.7734 68.9302 68.5023C68.681 68.3682 68.4297 68.2571 68.1958 68.2122Z" fill="#18141F"/></svg></span>Made Moving</a>
-        <p style="color:var(--ink-faint); font-size:.85rem; margin-top:1rem; max-width:24ch;" data-i18n="footer.tag">We animate the parts of your brand worth remembering.</p>
+        <p style="color:var(--ink-faint); font-size:.85rem; margin-top:1rem;" data-i18n="footer.tag">We animate the parts of your brand worth remembering.</p>
       </div>
       <div class="footer-links">
         <a href="#work" data-i18n="nav.work">Work</a>
@@ -859,13 +859,13 @@
 
     "work.eyebrow":{en:"Work", es:"Trabajo"},
     "work.title":{en:"A handful of things we're proud of.", es:"Algunas cosas de las que estamos orgullosos."},
-    "work.sub":{en:"Every project below shipped and launched — click a card to watch the video.", es:"Cada proyecto de abajo se lanzó — haz clic en una tarjeta para ver el video."},
+    "work.sub":{en:"Every project below shipped and launched. Click a card to watch the video.", es:"Cada proyecto de abajo se lanzó. Haz clic en una tarjeta para ver el video."},
     "work.view":{en:"Watch it in motion ↗", es:"Ver en movimiento ↗"},
 
     "work.p1.tag":{en:"Motion Graphics", es:"Motion Graphics"},
     "work.p1.desc":{en:"Launch film for an AI product manager that turns bug reports into shipped fixes.", es:"Video de lanzamiento para un gestor de producto con IA que convierte reportes de bugs en fixes enviados."},
     "work.p2.tag":{en:"Kinetic Typography", es:"Tipografía Cinética"},
-    "work.p2.desc":{en:"Launch film for a marketplace that kills padded invoices — real bids, no neighborhood markups.", es:"Video de lanzamiento para un marketplace que elimina las facturas infladas — cotizaciones reales, sin sobreprecios por vecindario."},
+    "work.p2.desc":{en:"Launch film for a marketplace that kills padded invoices with real bids and no neighborhood markups.", es:"Video de lanzamiento para un marketplace que elimina las facturas infladas con cotizaciones reales y sin sobreprecios por vecindario."},
     "work.p3.tag":{en:"Brand Reveal &amp; Motion", es:"Brand Reveal y Motion"},
     "work.p3.desc":{en:"Launch film for AI-powered waste flow monitoring for facilities that need to see what they're really processing.", es:"Video de lanzamiento para monitoreo de flujo de residuos con IA, para plantas que necesitan ver realmente qué están procesando."},
     "work.p4.tag":{en:"2D Illustration &amp; Motion", es:"Ilustración 2D y Motion"},
@@ -873,45 +873,45 @@
     "work.p5.tag":{en:"Motion Graphics", es:"Motion Graphics"},
     "work.p5.desc":{en:"Launch film for voice-led interviews that let you build products with the people who'll use them.", es:"Video de lanzamiento para entrevistas por voz que permiten construir productos con las personas que los usarán."},
     "work.p6.tag":{en:"Brand Film", es:"Video de Marca"},
-    "work.p6.desc":{en:"Brand film for an AI agent platform — from logo reveal to agents at work.", es:"Video de marca para una plataforma de agentes de IA — desde el reveal del logo hasta los agentes en acción."},
+    "work.p6.desc":{en:"Brand film for an AI agent platform, from logo reveal to agents at work.", es:"Video de marca para una plataforma de agentes de IA, desde el reveal del logo hasta los agentes en acción."},
     "work.p7.tag":{en:"Motion Graphics", es:"Motion Graphics"},
     "work.p7.desc":{en:"Product video for a sleep-support gummy, cut for paid social.", es:"Video de producto para una gomita para dormir, editado para paid social."},
     "work.p8.tag":{en:"Motion Graphics", es:"Motion Graphics"},
     "work.p8.desc":{en:"Product video for a creatine gummy that skips the powder-and-shaker routine.", es:"Video de producto para una gomita de creatina que evita la rutina del polvo y el shaker."},
     "work.p9.tag":{en:"Lottie Animation", es:"Animación Lottie"},
-    "work.p9.desc":{en:"Web Lottie animations for a sales AI platform — lead cards, agent states, live calls.", es:"Animaciones Lottie web para una plataforma de IA de ventas — tarjetas de leads, estados del agente, llamadas en vivo."},
+    "work.p9.desc":{en:"Web Lottie animations for a sales AI platform: lead cards, agent states, live calls.", es:"Animaciones Lottie web para una plataforma de IA de ventas: tarjetas de leads, estados del agente, llamadas en vivo."},
     "work.p10.tag":{en:"Lottie Animation", es:"Animación Lottie"},
     "work.p10.desc":{en:"Web Lottie animations for an interactive product-demo platform's homepage.", es:"Animaciones Lottie web para el homepage de una plataforma de demos de producto interactivas."},
 
     "cap.eyebrow":{en:"What We Do", es:"Qué Hacemos"},
     "cap.title":{en:"Four crafts. One obsession: motion.", es:"Cuatro oficios. Una obsesión: el movimiento."},
-    "cap.sub":{en:"The same team storyboards, animates, and ships — nothing gets lost in a handoff.", es:"El mismo equipo hace el storyboard, anima y entrega — nada se pierde en el camino."},
+    "cap.sub":{en:"The same team storyboards, animates, and ships, so nothing gets lost in a handoff.", es:"El mismo equipo hace el storyboard, anima y entrega, así nada se pierde en el camino."},
     "cap.c1.title":{en:"Motion Graphics &amp; Video", es:"Motion Graphics y Video"},
     "cap.c1.desc":{en:"Explainers, launch films, and edits built to survive a scroll-happy feed.", es:"Explicativos, videos de lanzamiento y ediciones hechas para sobrevivir a un feed de scroll infinito."},
     "cap.c2.title":{en:"Lottie &amp; Microinteractions", es:"Lottie y Microinteracciones"},
-    "cap.c2.desc":{en:"Lightweight web animation that makes an interface feel alive — without wrecking load times.", es:"Animación web ligera que hace que una interfaz se sienta viva — sin arruinar los tiempos de carga."},
+    "cap.c2.desc":{en:"Lightweight web animation that makes an interface feel alive, without wrecking load times.", es:"Animación web ligera que hace que una interfaz se sienta viva, sin arruinar los tiempos de carga."},
     "cap.c3.title":{en:"2D &amp; 3D Animation", es:"Animación 2D y 3D"},
     "cap.c3.desc":{en:"Character animation and 3D loops that give a brand a way of moving, not just a look.", es:"Animación de personajes y loops en 3D que le dan a una marca una forma de moverse, no solo una imagen."},
     "cap.c4.title":{en:"Illustration", es:"Ilustración"},
-    "cap.c4.desc":{en:"Style frames and illustration systems built to animate — not just sit flat on a page.", es:"Style frames y sistemas de ilustración hechos para animarse — no solo para quedarse planos en una página."},
+    "cap.c4.desc":{en:"Style frames and illustration systems built to animate, not just sit flat on a page.", es:"Style frames y sistemas de ilustración hechos para animarse, no solo para quedarse planos en una página."},
 
     "tools.eyebrow":{en:"Tools", es:"Herramientas"},
-    "tools.sub":{en:"After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration — it doesn't make the final call.", es:"After Effects y Cinema 4D hacen el trabajo pesado. La IA acelera cortes preliminares e iteración — pero no toma la decisión final."},
+    "tools.sub":{en:"After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration, but it doesn't make the final call.", es:"After Effects y Cinema 4D hacen el trabajo pesado. La IA acelera cortes preliminares e iteración, pero no toma la decisión final."},
     "tools.ai":{en:"AI-friendly ✦", es:"AI-friendly ✦"},
 
     "process.eyebrow":{en:"How We Work", es:"Cómo Trabajamos"},
     "process.sub":{en:"Like cha cha cha, salsa and vals, the steps make the difference for the best experience.", es:"Como el cha cha chá, la salsa y el vals, los pasos marcan la diferencia para la mejor experiencia."},
     "process.title":{en:"Five steps. No mystery.", es:"Cinco pasos. Sin misterio."},
     "process.s1.title":{en:"Listen", es:"Escuchar"},
-    "process.s1.desc":{en:"We start by listening — your goals, your deadline, and what success looks like for this project.", es:"Empezamos escuchando — tus metas, tu fecha límite, y cómo se ve el éxito para este proyecto."},
+    "process.s1.desc":{en:"We start by listening: your goals, your deadline, and what success looks like for this project.", es:"Empezamos escuchando: tus metas, tu fecha límite, y cómo se ve el éxito para este proyecto."},
     "process.s2.title":{en:"Understand &amp; Script", es:"Entender y Guionizar"},
     "process.s2.desc":{en:"We dig into your business, ask the right questions, and structure a script or narrative together with you.", es:"Nos metemos en tu negocio, hacemos las preguntas correctas, y estructuramos juntos un guion o narrativa."},
     "process.s3.title":{en:"Storyboard", es:"Storyboard"},
-    "process.s3.desc":{en:"A visual storyboard in Figma shows exactly how it'll look — you adjust it before a single frame gets animated.", es:"Un storyboard visual en Figma muestra exactamente cómo se verá — lo ajustas antes de animar un solo frame."},
+    "process.s3.desc":{en:"A visual storyboard in Figma shows exactly how it'll look, so you can adjust it before a single frame gets animated.", es:"Un storyboard visual en Figma muestra exactamente cómo se verá, así lo ajustas antes de animar un solo frame."},
     "process.s4.title":{en:"Animate", es:"Animar"},
-    "process.s4.desc":{en:"Once the storyboard is approved, we animate — 2D, 3D, or Lottie, whatever the story needs.", es:"Una vez aprobado el storyboard, animamos — 2D, 3D o Lottie, lo que la historia necesite."},
+    "process.s4.desc":{en:"Once the storyboard is approved, we animate: 2D, 3D, or Lottie, whatever the story needs.", es:"Una vez aprobado el storyboard, animamos: 2D, 3D o Lottie, lo que la historia necesite."},
     "process.s5.title":{en:"Launch", es:"Lanzar"},
-    "process.s5.desc":{en:"Delivered optimized for wherever it's going — social media, your site, or any output you need.", es:"Entregado optimizado para donde vaya a vivir — redes sociales, tu sitio, o el output que necesites."},
+    "process.s5.desc":{en:"Delivered optimized for wherever it's going: social media, your site, or any output you need.", es:"Entregado optimizado para donde vaya a vivir: redes sociales, tu sitio, o el output que necesites."},
 
     "stats.s1":{en:"Years in business", es:"Años de trayectoria"},
     "stats.s2":{en:"Projects shipped", es:"Proyectos lanzados"},
@@ -919,11 +919,11 @@
     "stats.ind1":{en:"Healthcare", es:"Salud"},
     "stats.ind2":{en:"AI &amp; Tech", es:"IA y Tecnología"},
     "stats.ind3":{en:"Y Combinator Startups", es:"Startups de Y Combinator"},
-    "stats.ind4":{en:"Automotive — Toyota", es:"Automotriz — Toyota"},
+    "stats.ind4":{en:"Automotive (Toyota)", es:"Automotriz (Toyota)"},
     "stats.ind5":{en:"United States", es:"Estados Unidos"},
 
     "cta.title":{en:"Have a project that needs a form?", es:"¿Tienes un proyecto que necesita forma?"},
-    "cta.sub":{en:"Tell us what you're building. We'll tell you if we're the right studio for it — usually within 48 hours.", es:"Cuéntanos qué estás construyendo. Te diremos si somos el estudio indicado — normalmente en menos de 48 horas."},
+    "cta.sub":{en:"Tell us what you're building. We'll tell you if we're the right studio for it, usually within 48 hours.", es:"Cuéntanos qué estás construyendo. Te diremos si somos el estudio indicado, normalmente en menos de 48 horas."},
     "cta.button":{en:"Let's make it move →", es:"Hagamos que se mueva →"},
     "cta.whatsapp":{en:"WhatsApp", es:"WhatsApp"},
     "cta.telegram":{en:"Telegram", es:"Telegram"},
@@ -987,12 +987,12 @@
       video:"assets/full/januslabs.mp4"
     },
     "amp-sleep":{
-      title:"AMP UP — Sleep Mode",
+      title:"AMP UP: Sleep Mode",
       tag:{en:"Motion Graphics", es:"Motion Graphics"},
       video:"assets/full/amp-sleep.mp4"
     },
     "amp-creatine":{
-      title:"AMP UP — Creatine",
+      title:"AMP UP: Creatine",
       tag:{en:"Motion Graphics", es:"Motion Graphics"},
       video:"assets/full/amp-creatine.mp4"
     },
