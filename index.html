@@ -242,25 +242,37 @@
   .work-card.wide{grid-column:span 4;}
   .work-thumb{position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); background:var(--bg-soft);}
   .work-card:hover .work-thumb{transform:scale(1.05);}
-  .work-thumb-overlay{position:absolute; inset:0; z-index:0; background:linear-gradient(0deg, rgba(18,15,25,.86) 10%, rgba(18,15,25,.18) 58%, rgba(18,15,25,.02));}
-  .work-body{position:relative; z-index:1; padding:1.6rem; color:#fff;}
+  .work-thumb-overlay{
+    position:absolute; inset:0; z-index:0; background:linear-gradient(0deg, rgba(18,15,25,.86) 10%, rgba(18,15,25,.18) 58%, rgba(18,15,25,.02));
+    opacity:0; transition:opacity .4s var(--ease);
+  }
+  .work-body{position:relative; z-index:1; padding:1.6rem; color:#fff; opacity:0; transform:translateY(8px); transition:opacity .35s var(--ease), transform .35s var(--ease);}
   .work-tag{font-family:'JetBrains Mono',monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.72);}
   .work-title{font-family:'Grift',sans-serif; font-weight:600; font-size:1.4rem; margin-top:.4rem; color:#fff;}
   .work-desc{color:rgba(255,255,255,.78); font-size:.9rem; margin-top:.35rem; max-width:34ch;}
-  .work-link{
-    display:inline-flex; align-items:center; gap:.4rem; margin-top:1rem; font-family:'JetBrains Mono',monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; opacity:0; transform:translateY(6px); transition:.35s var(--ease); color:#fff;
+  @media (hover:hover){
+    .work-card:hover .work-thumb-overlay{opacity:1;}
+    .work-card:hover .work-body{opacity:1; transform:translateY(0);}
   }
-  .work-card:hover .work-link{opacity:1; transform:translateY(0);}
+  @media (hover:none){
+    .work-thumb-overlay{opacity:1;}
+    .work-body{opacity:1; transform:none;}
+  }
 
   /* ---------- capabilities ---------- */
   .cap-card{
-    background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:18px; padding:2.2rem; height:100%;
-    backdrop-filter:blur(10px); transition:background .35s, transform .4s var(--ease), box-shadow .4s var(--ease);
+    background:var(--surface); border:1px solid var(--glass-border); border-radius:20px; overflow:hidden; height:100%;
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
   }
-  .cap-card:hover{background:var(--glass-bg-hover); transform:translateY(-4px); box-shadow:0 20px 40px -24px rgba(24,20,31,.22);}
-  .cap-icon{width:42px; height:42px; border-radius:11px; background:var(--grad); display:flex; align-items:center; justify-content:center; margin-bottom:1.4rem;}
-  .cap-card h3{font-size:1.25rem; font-weight:600;}
-  .cap-card p{color:var(--ink-dim); margin-top:.7rem; font-size:.95rem; line-height:1.55;}
+  .cap-card:hover{transform:translateY(-4px); box-shadow:0 24px 46px -26px rgba(24,20,31,.28);}
+  .cap-media{
+    position:relative; height:150px; overflow:hidden;
+    background:radial-gradient(ellipse at 70% 30%, #EDE6DA, #E4DCCE);
+  }
+  .cap-media img{width:100%; height:100%; object-fit:cover; display:block;}
+  .cap-card-body{padding:1.7rem 1.8rem 2rem;}
+  .cap-card h3{font-size:1.2rem; font-weight:600;}
+  .cap-card p{color:var(--ink-dim); margin-top:.6rem; font-size:.94rem; line-height:1.55;}
 
   /* ---------- tools ---------- */
   .tools-grid{display:flex; flex-wrap:wrap; gap:.7rem;}
@@ -272,18 +284,51 @@
   }
   .tool-pill:hover{transform:translateY(-2px); box-shadow:0 14px 28px -18px rgba(24,20,31,.3);}
   .tool-icon{
-    width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:.68rem; color:#fff; letter-spacing:0;
+    width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;
   }
+  .tool-icon img{width:100%; height:100%; object-fit:contain; display:block;}
   .tool-pill.ai{background:var(--grad); color:#fff; border:none; padding:.6rem 1.3rem;}
 
   /* ---------- process ---------- */
-  .process-row{display:flex; border-top:1px solid var(--glass-border);}
-  .process-item{flex:1; padding:2.4rem 1.6rem; border-right:1px solid var(--glass-border); position:relative;}
+  .process-row{display:flex; border-top:1px solid var(--glass-border); position:relative;}
+  .process-pulse{
+    position:absolute; top:-13px; left:0; width:76px; height:26px; pointer-events:none;
+    animation:pulseTravel 6s ease-in-out infinite;
+  }
+  .process-pulse-trail{
+    position:absolute; top:50%; right:18px; width:50px; height:12px; transform:translateY(-50%);
+    clip-path:polygon(0 50%,100% 15%,100% 85%);
+    background:linear-gradient(90deg,transparent,rgba(174,59,103,.12) 25%,rgba(174,59,103,.5) 55%,#AE3B67 82%,#331335 100%);
+  }
+  .process-pulse-rocket{
+    position:absolute; top:50%; right:0; width:26px; height:26px; transform:translateY(-50%) rotate(90deg); display:block;
+  }
+  @keyframes pulseTravel{
+    0%{left:0%; opacity:0;}
+    6%{opacity:1;}
+    94%{opacity:1;}
+    100%{left:100%; opacity:0;}
+  }
+  .process-item{
+    flex:1; padding:2.4rem 1.6rem 2rem; border-right:1px solid var(--glass-border); position:relative;
+    display:flex; flex-direction:column;
+  }
   .process-item:last-child{border-right:none;}
-  .process-num{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--coral); letter-spacing:.1em;}
-  .process-item h3{font-size:1.15rem; font-weight:600; margin-top:1rem;}
+  .process-item h3{font-size:1.15rem; font-weight:600;}
   .process-item p{color:var(--ink-dim); font-size:.9rem; margin-top:.6rem; line-height:1.55;}
+  .process-num{
+    margin-top:auto; padding-top:1.8rem; text-align:right;
+    font-family:'Grift',sans-serif; font-weight:700; font-size:3rem; line-height:1;
+    background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .process-badge{
+    display:inline-flex; align-items:center; gap:.45rem; margin-top:1.3rem;
+    background:var(--grad-soft); border:1px solid var(--glass-border); border-radius:999px; padding:.5rem 1.1rem;
+    font-family:'JetBrains Mono',monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--coral);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .process-pulse{animation:none; display:none;}
+  }
 
   /* ---------- stats ---------- */
   .stats-band{
@@ -368,6 +413,24 @@
     .work-card, .work-card.wide{grid-column:span 6;}
     .process-row{flex-direction:column;}
     .process-item{border-right:none; border-bottom:1px solid var(--glass-border);}
+    .process-pulse{
+      top:0; left:-13px; width:26px; height:76px;
+      animation-name:pulseTravelVertical;
+    }
+    .process-pulse-trail{
+      top:18px; right:auto; left:50%; width:12px; height:50px; transform:translateX(-50%);
+      clip-path:polygon(15% 0,85% 0,50% 100%);
+      background:linear-gradient(180deg,transparent,rgba(174,59,103,.12) 25%,rgba(174,59,103,.5) 55%,#AE3B67 82%,#331335 100%);
+    }
+    .process-pulse-rocket{
+      top:0; right:auto; left:50%; transform:translateX(-50%) rotate(180deg);
+    }
+    @keyframes pulseTravelVertical{
+      0%{top:0%; opacity:0;}
+      6%{opacity:1;}
+      94%{opacity:1;}
+      100%{top:100%; opacity:0;}
+    }
     .hero{flex-direction:column; align-items:stretch; padding-bottom:3rem; min-height:auto;}
     .scroll-cue{position:relative; bottom:auto; margin-top:2.5rem;}
   }
@@ -487,7 +550,6 @@
           <span class="work-tag" data-i18n="work.p1.tag">Motion Graphics</span>
           <h3 class="work-title">Cosine</h3>
           <p class="work-desc" data-i18n="work.p1.desc">Launch film for an AI product manager that turns bug reports into shipped fixes.</p>
-          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
         </div>
       </div>
 
@@ -500,7 +562,6 @@
           <span class="work-tag" data-i18n="work.p2.tag">Kinetic Typography</span>
           <h3 class="work-title">ÖSTA</h3>
           <p class="work-desc" data-i18n="work.p2.desc">Launch film for a marketplace that kills padded invoices with real bids and no neighborhood markups.</p>
-          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
         </div>
       </div>
 
@@ -513,7 +574,6 @@
           <span class="work-tag" data-i18n="work.p3.tag">Brand Reveal &amp; Motion</span>
           <h3 class="work-title">PolyPerception</h3>
           <p class="work-desc" data-i18n="work.p3.desc">Launch film for AI-powered waste flow monitoring for facilities that need to see what they're really processing.</p>
-          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
         </div>
       </div>
 
@@ -526,7 +586,6 @@
           <span class="work-tag" data-i18n="work.p4.tag">2D Illustration &amp; Motion</span>
           <h3 class="work-title">Social Arena</h3>
           <p class="work-desc" data-i18n="work.p4.desc">Launch film for social listening that reads the whole conversation, not just the mentions.</p>
-          <span class="work-link" data-i18n="work.view">Watch launch film ↗</span>
         </div>
       </div>
 
@@ -539,7 +598,6 @@
           <span class="work-tag" data-i18n="work.p6.tag">Brand Film</span>
           <h3 class="work-title">JanusLabs</h3>
           <p class="work-desc" data-i18n="work.p6.desc">Brand film for an AI agent platform, from logo reveal to agents at work.</p>
-          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
 
@@ -552,7 +610,6 @@
           <span class="work-tag" data-i18n="work.p5.tag">Motion Graphics</span>
           <h3 class="work-title">Voicepanel</h3>
           <p class="work-desc" data-i18n="work.p5.desc">Launch film for voice-led interviews that let you build products with the people who'll use them.</p>
-          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
 
@@ -565,7 +622,6 @@
           <span class="work-tag" data-i18n="work.p7.tag">Motion Graphics</span>
           <h3 class="work-title">AMP UP: Sleep Mode</h3>
           <p class="work-desc" data-i18n="work.p7.desc">Product video for a sleep-support gummy, cut for paid social.</p>
-          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
 
@@ -578,7 +634,6 @@
           <span class="work-tag" data-i18n="work.p8.tag">Motion Graphics</span>
           <h3 class="work-title">AMP UP: Creatine</h3>
           <p class="work-desc" data-i18n="work.p8.desc">Product video for a creatine gummy that skips the powder-and-shaker routine.</p>
-          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
 
@@ -591,7 +646,6 @@
           <span class="work-tag" data-i18n="work.p9.tag">Lottie Animation</span>
           <h3 class="work-title">Levers</h3>
           <p class="work-desc" data-i18n="work.p9.desc">Web Lottie animations for a sales AI platform: lead cards, agent states, live calls.</p>
-          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
 
@@ -604,7 +658,6 @@
           <span class="work-tag" data-i18n="work.p10.tag">Lottie Animation</span>
           <h3 class="work-title">Supademo</h3>
           <p class="work-desc" data-i18n="work.p10.desc">Web Lottie animations for an interactive product-demo platform's homepage.</p>
-          <span class="work-link" data-i18n="work.view">Watch it in motion ↗</span>
         </div>
       </div>
 
@@ -619,34 +672,44 @@
       <span class="mono" style="color:var(--coral);" data-i18n="process.eyebrow">How We Work</span>
       <h2 data-i18n-html="process.title">5 steps to <span class="text-grad">move</span> right</h2>
       <p data-i18n="process.sub">Like cha cha cha, salsa and vals, the steps make the difference for the best experience.</p>
+      <span class="process-badge" data-i18n="process.badge">Our own, effective work methodology</span>
     </div>
   </div>
   <div class="container-xl" style="padding-bottom:4.5rem;">
     <div class="process-row reveal">
+      <div class="process-pulse" aria-hidden="true">
+        <div class="process-pulse-trail"></div>
+        <svg class="process-pulse-rocket" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="rocketGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AE3B67"/><stop offset="1" stop-color="#331335"/></linearGradient></defs>
+          <path d="M12 2c3 2.4 4.6 6.4 4.6 10 0 2.2-1 4.2-2.1 5.4l-1.1 1.2-1.4-1.2-1.4 1.2-1.1-1.2C8.4 16.2 7.4 14.2 7.4 12c0-3.6 1.6-7.6 4.6-10z" fill="url(#rocketGrad)"/>
+          <circle cx="12" cy="10" r="1.7" fill="#F7F3EA"/>
+          <path d="M8.3 15.5l-2 2.3 3-.6M15.7 15.5l2 2.3-3-.6" fill="url(#rocketGrad)"/>
+        </svg>
+      </div>
       <div class="process-item">
-        <span class="process-num">01</span>
         <h3 data-i18n="process.s1.title">Listen</h3>
         <p data-i18n="process.s1.desc">We start by listening: your goals, your deadline, and what success looks like for this project.</p>
+        <span class="process-num">01</span>
       </div>
       <div class="process-item">
-        <span class="process-num">02</span>
         <h3 data-i18n="process.s2.title">Understand &amp; Script</h3>
         <p data-i18n="process.s2.desc">We dig into your business, ask the right questions, and structure a script or narrative together with you.</p>
+        <span class="process-num">02</span>
       </div>
       <div class="process-item">
-        <span class="process-num">03</span>
         <h3 data-i18n="process.s3.title">Storyboard</h3>
         <p data-i18n="process.s3.desc">A visual storyboard in Figma shows exactly how it'll look, so you can adjust it before a single frame gets animated.</p>
+        <span class="process-num">03</span>
       </div>
       <div class="process-item">
-        <span class="process-num">04</span>
         <h3 data-i18n="process.s4.title">Animate</h3>
         <p data-i18n="process.s4.desc">Once the storyboard is approved, we animate: 2D, 3D, or Lottie, whatever the story needs.</p>
+        <span class="process-num">04</span>
       </div>
       <div class="process-item">
-        <span class="process-num">05</span>
         <h3 data-i18n="process.s5.title">Launch</h3>
         <p data-i18n="process.s5.desc">Delivered optimized for wherever it's going: social media, your site, or any output you need.</p>
+        <span class="process-num">05</span>
       </div>
     </div>
   </div>
@@ -664,30 +727,38 @@
     <div class="row g-3">
       <div class="col-lg-3 col-sm-6 reveal">
         <div class="cap-card">
-          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="#fff"/></svg></div>
-          <h3 data-i18n="cap.c1.title">Motion Graphics &amp; Video</h3>
-          <p data-i18n="cap.c1.desc">Explainers, launch films, and edits built to survive a scroll-happy feed.</p>
+          <div class="cap-media"><img src="assets/services/motion.png" alt=""></div>
+          <div class="cap-card-body">
+            <h3 data-i18n="cap.c1.title">Motion Graphics &amp; Video</h3>
+            <p data-i18n="cap.c1.desc">Explainers, launch films, and edits built to survive a scroll-happy feed.</p>
+          </div>
         </div>
       </div>
       <div class="col-lg-3 col-sm-6 reveal">
         <div class="cap-card">
-          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 18c4-10 12-10 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="18" r="1.6" fill="#fff"/><circle cx="20" cy="18" r="1.6" fill="#fff"/></svg></div>
-          <h3 data-i18n="cap.c2.title">Lottie &amp; Microinteractions</h3>
-          <p data-i18n="cap.c2.desc">Lightweight web animation that makes an interface feel alive, without wrecking load times.</p>
+          <div class="cap-media"><img src="assets/services/lottie.png" alt=""></div>
+          <div class="cap-card-body">
+            <h3 data-i18n="cap.c2.title">Lottie &amp; Microinteractions</h3>
+            <p data-i18n="cap.c2.desc">Lightweight web animation that makes an interface feel alive, without wrecking load times.</p>
+          </div>
         </div>
       </div>
       <div class="col-lg-3 col-sm-6 reveal">
         <div class="cap-card">
-          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 6.5L12 11l8-4.5M12 11v9" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
-          <h3 data-i18n="cap.c3.title">2D &amp; 3D Animation</h3>
-          <p data-i18n="cap.c3.desc">Character animation and 3D loops that give a brand a way of moving, not just a look.</p>
+          <div class="cap-media"><img src="assets/services/2d3d.png" alt=""></div>
+          <div class="cap-card-body">
+            <h3 data-i18n="cap.c3.title">2D &amp; 3D Animation</h3>
+            <p data-i18n="cap.c3.desc">Character animation and 3D loops that give a brand a way of moving, not just a look.</p>
+          </div>
         </div>
       </div>
       <div class="col-lg-3 col-sm-6 reveal">
         <div class="cap-card">
-          <div class="cap-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3 data-i18n="cap.c4.title">Illustration</h3>
-          <p data-i18n="cap.c4.desc">Style frames and illustration systems built to animate, not just sit flat on a page.</p>
+          <div class="cap-media"><img src="assets/services/illustration.png" alt=""></div>
+          <div class="cap-card-body">
+            <h3 data-i18n="cap.c4.title">Illustration</h3>
+            <p data-i18n="cap.c4.desc">Style frames and illustration systems built to animate, not just sit flat on a page.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -701,42 +772,42 @@
       <div class="col-lg-5 reveal">
         <span class="mono" style="color:var(--coral);" data-i18n="tools.eyebrow">Tools</span>
         <p style="color:var(--ink-dim); margin-top:.8rem;" data-i18n="tools.sub">After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration, but it doesn't make the final call.</p>
+        <div class="tool-pill ai" style="margin-top:1.6rem;" data-i18n="tools.ai">AI-friendly ✦</div>
       </div>
       <div class="col-lg-7 reveal">
         <div class="tools-grid">
           <div class="tool-pill">
-            <span class="tool-icon" style="background:linear-gradient(135deg,#3F1D75,#9999FF);">Ae</span>
+            <span class="tool-icon"><img src="assets/tools/after-effects.png" alt="After Effects"></span>
             After Effects
           </div>
           <div class="tool-pill">
-            <span class="tool-icon" style="background:linear-gradient(135deg,#00005B,#4B9EFF);">Pr</span>
+            <span class="tool-icon"><img src="assets/tools/premiere.png" alt="Premiere Pro"></span>
             Premiere Pro
           </div>
           <div class="tool-pill">
-            <span class="tool-icon" style="background:linear-gradient(135deg,#00005B,#00E5B0);">Au</span>
+            <span class="tool-icon"><img src="assets/tools/audition.png" alt="Audition"></span>
             Audition
           </div>
           <div class="tool-pill">
-            <span class="tool-icon" style="background:conic-gradient(from 200deg,#0ACF83,#A259FF,#F24E1E,#FF7262,#1ABCFE);">Fi</span>
+            <span class="tool-icon"><img src="assets/tools/figma.png" alt="Figma"></span>
             Figma
           </div>
           <div class="tool-pill">
-            <span class="tool-icon" style="background:linear-gradient(135deg,#011A3C,#1E8FD9);">C4</span>
+            <span class="tool-icon"><img src="assets/tools/cinema4d.png" alt="Cinema 4D"></span>
             Cinema 4D
           </div>
           <div class="tool-pill">
-            <span class="tool-icon" style="background:linear-gradient(135deg,#DA7756,#A8471F);">C</span>
+            <span class="tool-icon"><img src="assets/tools/claude.png" alt="Claude"></span>
             Claude
           </div>
           <div class="tool-pill">
-            <span class="tool-icon" style="background:linear-gradient(135deg,#D97706,#F59E0B);">Mg</span>
+            <span class="tool-icon"><img src="assets/tools/magnify.png" alt="Magnify"></span>
             Magnify
           </div>
           <div class="tool-pill">
-            <span class="tool-icon" style="background:linear-gradient(135deg,#FF5FA2,#8C52FF);">Fy</span>
+            <span class="tool-icon"><img src="assets/tools/firefly.png" alt="Adobe Firefly"></span>
             Adobe Firefly
           </div>
-          <div class="tool-pill ai" data-i18n="tools.ai">AI-friendly ✦</div>
         </div>
       </div>
     </div>
@@ -860,7 +931,6 @@
     "work.eyebrow":{en:"Work", es:"Trabajo"},
     "work.title":{en:"A handful of things we're proud of.", es:"Algunas cosas de las que estamos orgullosos."},
     "work.sub":{en:"Every project below shipped and launched. Click a card to watch the video.", es:"Cada proyecto de abajo se lanzó. Haz clic en una tarjeta para ver el video."},
-    "work.view":{en:"Watch it in motion ↗", es:"Ver en movimiento ↗"},
 
     "work.p1.tag":{en:"Motion Graphics", es:"Motion Graphics"},
     "work.p1.desc":{en:"Launch film for an AI product manager that turns bug reports into shipped fixes.", es:"Video de lanzamiento para un gestor de producto con IA que convierte reportes de bugs en fixes enviados."},
@@ -901,6 +971,7 @@
 
     "process.eyebrow":{en:"How We Work", es:"Cómo Trabajamos"},
     "process.sub":{en:"Like cha cha cha, salsa and vals, the steps make the difference for the best experience.", es:"Como el cha cha chá, la salsa y el vals, los pasos marcan la diferencia para la mejor experiencia."},
+    "process.badge":{en:"Our own, effective work methodology", es:"Metodología propia de trabajo efectiva"},
     "process.title":{en:"Five steps. No mystery.", es:"Cinco pasos. Sin misterio."},
     "process.s1.title":{en:"Listen", es:"Escuchar"},
     "process.s1.desc":{en:"We start by listening: your goals, your deadline, and what success looks like for this project.", es:"Empezamos escuchando: tus metas, tu fecha límite, y cómo se ve el éxito para este proyecto."},
