@@ -365,6 +365,25 @@
   .contact-telegram{background:#229ED9;}
   .contact-telegram .contact-icon{background:rgba(255,255,255,.22);}
 
+
+  /* ---------- agencies ---------- */
+  .agency-facts{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.6rem;}
+  .agency-fact{background:var(--surface); border:1px solid var(--glass-border); border-radius:20px; padding:1.5rem 1.6rem;}
+  .agency-fact h3{font-size:1.05rem; font-weight:600;}
+  .agency-fact p{color:var(--ink-dim); font-size:.92rem; margin-top:.5rem; line-height:1.55;}
+  .plan-card{background:var(--surface); border:1px solid var(--glass-border); border-radius:20px; padding:2rem 1.9rem; height:100%; display:flex; flex-direction:column;}
+  .plan-card.featured{border:1.5px solid var(--coral); box-shadow:0 24px 46px -30px rgba(174,59,103,.45);}
+  .plan-name{font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--coral);}
+  .plan-price{font-size:2.2rem; font-weight:600; margin-top:.6rem; line-height:1.1;}
+  .plan-price small{font-size:.95rem; font-weight:400; color:var(--ink-dim);}
+  .plan-hours{color:var(--ink-dim); font-size:.95rem; margin-top:.3rem;}
+  .plan-list{list-style:none; padding:0; margin:1.3rem 0 0; border-top:1px solid var(--glass-border);}
+  .plan-list li{padding:.7rem 0 .7rem 1.4rem; border-bottom:1px solid var(--glass-border); position:relative; font-size:.93rem; line-height:1.5;}
+  .plan-list li::before{content:'✦'; position:absolute; left:0; top:.72rem; color:var(--coral); font-size:.75rem;}
+  .agency-note{color:var(--ink-dim); font-size:.95rem; margin-top:1.6rem; line-height:1.6;}
+  .agency-ctas{display:flex; flex-wrap:wrap; gap:1.2rem; align-items:center; margin-top:1.6rem;}
+  @media (max-width:767.98px){ .agency-facts{grid-template-columns:1fr;} }
+
   /* ---------- footer ---------- */
   footer{padding:4.5rem 0 2.5rem; border-top:1px solid var(--glass-border);}
   .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:2.5rem; padding-bottom:3rem;}
@@ -455,6 +474,7 @@
       <div class="nav-links">
         <a href="#work" data-i18n="nav.work">Work</a>
         <a href="#studio" data-i18n="nav.studio">Studio</a>
+        <a href="#agencies" data-i18n="nav.agencies">For agencies</a>
         <a href="#process" data-i18n="nav.process">Process</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
@@ -478,6 +498,7 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#work" data-i18n="nav.work">Work</a>
   <a href="#studio" data-i18n="nav.studio">Studio</a>
+  <a href="#agencies" data-i18n="nav.agencies">For agencies</a>
   <a href="#process" data-i18n="nav.process">Process</a>
   <a href="#contact" data-i18n="nav.contact">Contact</a>
   <div class="lang-toggle" id="langToggleMobile" data-lang="en" style="width:fit-content; margin-top:1rem;">
@@ -765,6 +786,64 @@
   </div>
 </section>
 
+<!-- ================= FOR AGENCIES ================= -->
+<section id="agencies" class="section-pad" style="padding-top:0;">
+  <div class="container-xl">
+    <div class="section-head reveal">
+      <span class="mono" style="color:var(--coral);" data-i18n="ag.eyebrow">For Agencies</span>
+      <h2 data-i18n-html="ag.title">Your motion team, <span class="text-grad">under your brand</span></h2>
+      <p data-i18n="ag.sub">We work white-label for agencies in the US: motion, social and print overflow, delivered under your name, on US hours from Guatemala.</p>
+    </div>
+
+    <div class="agency-facts reveal">
+      <div class="agency-fact">
+        <h3 data-i18n="ag.f1.title">White-label &amp; NDA</h3>
+        <p data-i18n="ag.f1.desc">Your client only sees your agency. We're happy to sign your NDA before we start.</p>
+      </div>
+      <div class="agency-fact">
+        <h3 data-i18n="ag.f2.title">Turnaround</h3>
+        <p data-i18n="ag.f2.desc">2 to 3 business days per piece, with 2 rounds of changes included.</p>
+      </div>
+      <div class="agency-fact">
+        <h3 data-i18n="ag.f3.title">Your workflow</h3>
+        <p data-i18n="ag.f3.desc">A shared Slack channel, your files and brand guidelines, and the same working day as your team.</p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6 reveal">
+        <div class="plan-card">
+          <span class="plan-name" data-i18n="ag.p1.name">Studio plan</span>
+          <div class="plan-price">$1,800<small data-i18n="ag.month"> / month</small></div>
+          <div class="plan-hours" data-i18n="ag.p1.hours">30 hours a month</div>
+          <ul class="plan-list">
+            <li data-i18n="ag.p1.i1">Motion for social and ads, print pieces and campaign adaptations</li>
+            <li data-i18n="ag.p1.i2">2 to 3 business days per piece, 2 rounds of changes</li>
+            <li data-i18n="ag.p1.i3">Shared Slack channel, delivered under your agency's name</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 reveal">
+        <div class="plan-card featured">
+          <span class="plan-name" data-i18n="ag.p2.name">Team plan</span>
+          <div class="plan-price">$3,200<small data-i18n="ag.month"> / month</small></div>
+          <div class="plan-hours" data-i18n="ag.p2.hours">60 hours a month</div>
+          <ul class="plan-list">
+            <li data-i18n="ag.p2.i1">Everything in Studio, with a second designer from our team</li>
+            <li data-i18n="ag.p2.i2">LED screen and event content, short explainers and product demos</li>
+            <li data-i18n="ag.p2.i3">Priority on your rush requests</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="agency-note reveal" data-i18n="ag.note">Interactive touch-screen games for brand events (roulette, trivia, memory) are quoted per project. Want to try us first? Send one piece from your backlog and we'll quote it within a day.</p>
+    <div class="agency-ctas reveal">
+      <a href="mailto:juanmanuelmonroy@gmail.com?subject=Agency%20partnership" class="btn-glow" data-i18n="ag.cta">Talk about a plan →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= TOOLS ================= -->
 <section class="section-pad" style="padding-top:0; padding-bottom:3rem;">
   <div class="container-xl">
@@ -877,6 +956,7 @@
       <div class="footer-links">
         <a href="#work" data-i18n="nav.work">Work</a>
         <a href="#studio" data-i18n="nav.studio">Studio</a>
+        <a href="#agencies" data-i18n="nav.agencies">For agencies</a>
         <a href="#process" data-i18n="nav.process">Process</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
@@ -918,6 +998,7 @@
     "nav.studio":{en:"Studio", es:"Estudio"},
     "nav.process":{en:"Process", es:"Proceso"},
     "nav.contact":{en:"Contact", es:"Contacto"},
+    "nav.agencies":{en:"For agencies", es:"Para agencias"},
     "nav.cta":{en:"Let's make it move →", es:"Hagamos que se mueva →"},
 
     "hero.eyebrow":{en:"Creative &amp; Motion Studio", es:"Estudio Creativo y de Motion"},
@@ -964,6 +1045,28 @@
     "cap.c3.desc":{en:"Character animation and 3D loops that give a brand a way of moving, not just a look.", es:"Animación de personajes y loops en 3D que le dan a una marca una forma de moverse, no solo una imagen."},
     "cap.c4.title":{en:"Illustration", es:"Ilustración"},
     "cap.c4.desc":{en:"Style frames and illustration systems built to animate, not just sit flat on a page.", es:"Style frames y sistemas de ilustración hechos para animarse, no solo para quedarse planos en una página."},
+
+    "ag.eyebrow":{en:"For Agencies", es:"Para Agencias"},
+    "ag.sub":{en:"We work white-label for agencies in the US: motion, social and print overflow, delivered under your name, on US hours from Guatemala.", es:"Trabajamos en marca blanca para agencias de Estados Unidos: motion, redes e impresos cuando tienen más trabajo del que pueden cubrir, entregado con su nombre y en horario de EE. UU. desde Guatemala."},
+    "ag.f1.title":{en:"White-label &amp; NDA", es:"Marca blanca y NDA"},
+    "ag.f1.desc":{en:"Your client only sees your agency. We're happy to sign your NDA before we start.", es:"Tu cliente solo ve a tu agencia. Firmamos tu NDA antes de empezar."},
+    "ag.f2.title":{en:"Turnaround", es:"Tiempos de entrega"},
+    "ag.f2.desc":{en:"2 to 3 business days per piece, with 2 rounds of changes included.", es:"De 2 a 3 días hábiles por pieza, con 2 rondas de cambios incluidas."},
+    "ag.f3.title":{en:"Your workflow", es:"Tu forma de trabajar"},
+    "ag.f3.desc":{en:"A shared Slack channel, your files and brand guidelines, and the same working day as your team.", es:"Un canal de Slack compartido, tus archivos y tu guía de marca, y el mismo horario que tu equipo."},
+    "ag.month":{en:" / month", es:" / mes"},
+    "ag.p1.name":{en:"Studio plan", es:"Plan Studio"},
+    "ag.p1.hours":{en:"30 hours a month", es:"30 horas al mes"},
+    "ag.p1.i1":{en:"Motion for social and ads, print pieces and campaign adaptations", es:"Motion para redes y anuncios, piezas para impresos y adaptaciones de campaña"},
+    "ag.p1.i2":{en:"2 to 3 business days per piece, 2 rounds of changes", es:"De 2 a 3 días hábiles por pieza, 2 rondas de cambios"},
+    "ag.p1.i3":{en:"Shared Slack channel, delivered under your agency's name", es:"Canal de Slack compartido, entregado con el nombre de tu agencia"},
+    "ag.p2.name":{en:"Team plan", es:"Plan Team"},
+    "ag.p2.hours":{en:"60 hours a month", es:"60 horas al mes"},
+    "ag.p2.i1":{en:"Everything in Studio, with a second designer from our team", es:"Todo lo del Plan Studio, con un segundo diseñador de nuestro equipo"},
+    "ag.p2.i2":{en:"LED screen and event content, short explainers and product demos", es:"Contenido para pantallas LED y eventos, explicativos cortos y demos de producto"},
+    "ag.p2.i3":{en:"Priority on your rush requests", es:"Prioridad para tus urgencias"},
+    "ag.note":{en:"Interactive touch-screen games for brand events (roulette, trivia, memory) are quoted per project. Want to try us first? Send one piece from your backlog and we'll quote it within a day.", es:"Los juegos táctiles interactivos para eventos de marca (ruleta, trivia, memoria) se cotizan por proyecto. ¿Quieres probarnos primero? Envíanos una pieza de tu lista de pendientes y te la cotizamos en un día."},
+    "ag.cta":{en:"Talk about a plan →", es:"Hablemos de un plan →"},
 
     "tools.eyebrow":{en:"Tools", es:"Herramientas"},
     "tools.sub":{en:"After Effects and Cinema 4D do the heavy lifting. AI speeds up rough cuts and iteration, but it doesn't make the final call.", es:"After Effects y Cinema 4D hacen el trabajo pesado. La IA acelera cortes preliminares e iteración, pero no toma la decisión final."},
@@ -1019,6 +1122,10 @@
     "cap.title":{
       en:'4 flavors, pick your <span class="text-grad">favorite</span>',
       es:'4 sabores, elige tu <span class="text-grad">favorito</span>'
+    },
+    "ag.title":{
+      en:'Your motion team, <span class="text-grad">under your brand</span>',
+      es:'Tu equipo de motion, <span class="text-grad">con tu marca</span>'
     },
     "cta.title":{
       en:'Let\'s work together on the ideas that <span class="text-grad">move</span> your business',
